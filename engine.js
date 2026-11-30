@@ -1,0 +1,34 @@
+/* Armor-only calculations. No passive effects or player defenses are applied. */
+(function(root){
+const slots=['head','chest','arms','legs'];
+const damage=['standard','strike','slash','pierce','magic','fire','lightning','holy'];
+const physical=['strike','slash','pierce'], elemental=['magic','fire','lightning','holy'];
+const resist=['poison','rot','bleed','frost','sleep','madness','death'];
+const weight=a=>a?Math.round(a.weight*10):0, poise=a=>a?Math.round(a.poiseBase):0;
+function totals(items){const out={weight:0,poise:0,negation:{},resistance:{}};for(const a of items){out.weight+=weight(a);out.poise+=poise(a)}out.weight/=10;for(const k of damage)out.negation[k]=100*(1-items.reduce((p,a)=>p*(a?.damageTakenMultiplier[k]??1),1));for(const k of resist)out.resistance[k]=items.reduce((p,a)=>p+(a?.resistancesRaw[k]??0),0);return out}
+function score(a,goal){if(typeof goal==='function')return goal(a);if(!a)return 0;if(goal==='poise')return poise(a);if(goal==='lightest')return -weight(a);if(resist.includes(goal))return a.resistancesRaw[goal];const keys=goal==='balanced'?[...physical,...elemental]:goal==='physical'?physical:goal==='elemental'?elemental:[goal];return keys.reduce((sum,k)=>sum-Math.log(a.damageTakenMultiplier[k]),0)/keys.length}
+function optimize(groups,{budget,minWeight=0,minPoise=0,goal='balanced'}){const cap=Math.floor(budget*10+1e-7),floor=Math.max(0,Math.ceil(minWeight*10-1e-7)),need=Math.ceil(minPoise);if(cap<floor)return null;let g=groups.map(list=>{const rows=list.map(a=>({a,w:weight(a),p:poise(a),s:score(a,goal)}));return rows.filter((x,i)=>!rows.some((y,j)=>i!==j&&(floor>0?y.w===x.w:y.w<=x.w)&&(need===0||y.p>=x.p)&&y.s>=x.s&&(y.w<x.w||need>0&&y.p>x.p||y.s>x.s||j<i))).sort((a,b)=>b.s-a.s||a.w-b.w||b.p-a.p)});if(g.some(x=>!x.length))return null;
+const sw=[0,0,0,0,0],mw=[0,0,0,0,0],sp=[0,0,0,0,0],ss=[0,0,0,0,0];for(let i=3;i>=0;i--){sw[i]=sw[i+1]+Math.min(...g[i].map(x=>x.w));mw[i]=mw[i+1]+Math.max(...g[i].map(x=>x.w));sp[i]=sp[i+1]+Math.max(...g[i].map(x=>x.p));ss[i]=ss[i+1]+Math.max(...g[i].map(x=>x.s))}let best=null,bs=-Infinity,bw=Infinity,visited=0;const path=[];function walk(i,w,p,s){if(w+sw[i]>cap||w+mw[i]<floor||p+sp[i]<need||s+ss[i]<bs-1e-12)return;if(i===4){visited++;if(s>bs+1e-12||Math.abs(s-bs)<=1e-12&&w<bw){bs=s;bw=w;best=path.slice()}return}for(const x of g[i]){if(w+x.w+sw[i+1]>cap||w+x.w+mw[i+1]<floor||p+x.p+sp[i+1]<need||s+x.s+ss[i+1]<bs-1e-12)continue;path.push(x.a);walk(i+1,w+x.w,p+x.p,s+x.s);path.pop()}}walk(0,0,0,0);return best?{items:best,score:bs,visited}:null}
+// Stable reference values across the full catalog (not the current candidate filter).
+function makeProfile(groups,weights,damageGoal='balanced',resistGoal='all',tag=''){
+ const sumMax=fn=>groups.reduce((sum,g)=>sum+Math.max(0,...g.map(fn)),0)||1;
+ const d=a=>score(a,damageGoal),p=a=>poise(a),w=a=>weight(a);
+ const keys=resistGoal==='all'?resist:[resistGoal];const refs=Object.fromEntries(keys.map(k=>[k,sumMax(a=>a?.resistancesRaw[k]??0)]));
+ const rr=a=>keys.reduce((v,k)=>v+(a?.resistancesRaw[k]??0)/refs[k],0)/keys.length;
+ const dm=sumMax(d),pm=sumMax(p),wm=sumMax(w);
+ const raw=[d,p,rr,a=>a&&tag&&a.descriptionSearchTags.includes(tag)?1:0,w];
+ const factors=[dm,pm,1,4,wm],total=weights.reduce((v,x)=>v+x,0);
+ if(!total||weights.some(x=>!Number.isFinite(x)||x<0)||weights[3]>0&&!tag)throw Error('Choose positive priorities and a tag if tag priority is used.');
+ const fn=a=>raw.reduce((sum,f,i)=>sum+(i===4?-1:1)*weights[i]/total*f(a)/factors[i],0);
+ return {fn,weights:weights.map(x=>x/total*100),components:items=>raw.map((f,i)=>100*items.reduce((v,a)=>v+f(a),0)/factors[i])};
+}
+function frame(load){return load<33.3-1e-9?'Nimble':load<66.6-1e-9?'Balanced':load<100-1e-9?'Solid':'Massive'}
+function frameBudget(max,other,upper){const raw=max*upper/100-other;return (Math.ceil(raw*10-1e-8)-1)/10;}
+const frameTargets={'33.3':{name:'Nimble',lower:0,upper:33.3},'66.6':{name:'Balanced',lower:33.3,upper:66.6},'100':{name:'Solid',lower:66.6,upper:100},massive:{name:'Massive',lower:100,upper:Infinity}};
+function frameRange(max,other,key){const f=frameTargets[key];if(!f)return {minWeight:NaN,budget:NaN};return {minWeight:Math.max(0,Math.ceil((max*f.lower/100-other)*10-1e-8)/10),budget:Number.isFinite(f.upper)?frameBudget(max,other,f.upper):Infinity};}
+function adjustedPoise(base,percent){return base*(1+percent/100)}
+function effectSummary(items,effects){const fields={maxHpRate:'Max HP',maxMpRate:'Max FP',maxStaminaRate:'Max stamina',equipWeightChangeRate:'Equip load field',allItemWeightChangeRate:'Item weight field',soulRate:'Rune rate'};const out=[];for(const a of items.filter(Boolean))for(const id of new Set(a.residentSpEffectIds.filter(x=>x>0))){const e=effects.get(id);if(!e?.decodedFields){out.push({piece:a.name,id,missing:true});continue}for(const [key,name] of Object.entries(fields)){const v=e.decodedFields[key];if(Number.isFinite(v)&&Math.abs(v-1)>1e-6)out.push({piece:a.name,id,key,name,rate:v});}}return out;}
+function weaponWeight(w){return Math.max(...w.slice(0,3))+Math.max(...w.slice(3,6))+w[6]}
+function suggest(items,groups,locks,{budget,minWeight=0,minPoise=0,goal='balanced'}){const initial=items.reduce((s,a)=>s+score(a,goal),0),t=totals(items),out=[];for(let i=0;i<4;i++){if(locks[i])continue;const results=groups[i].map(a=>{const next=items.slice();next[i]=a;const nt=totals(next);return {slot:i,items:next,score:next.reduce((s,a)=>s+score(a,goal),0),weightDelta:nt.weight-t.weight,poiseDelta:nt.poise-t.poise,weight:nt.weight,poise:nt.poise}}).filter(r=>r.weight<=budget+1e-8&&r.weight>=minWeight-1e-8&&r.poise>=minPoise-1e-8&&(t.weight<minWeight-1e-8||t.weight>budget+1e-8||t.poise<minPoise-1e-8||r.score>initial+1e-12)).sort((a,b)=>b.score-a.score||a.weight-b.weight);if(results.length)out.push(results[0])}return out.sort((a,b)=>b.score-a.score||a.weight-b.weight)}
+const api={frameTargets,frameRange,weaponWeight,suggest,slots,damage,physical,elemental,resist,weight,poise,totals,score,optimize,makeProfile,frame,frameBudget,adjustedPoise,effectSummary};if(typeof module!=='undefined')module.exports=api;else root.ArmorEngine=api;
+})(typeof self!=='undefined'?self:globalThis);

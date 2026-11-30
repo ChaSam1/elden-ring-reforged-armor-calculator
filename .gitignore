@@ -1,0 +1,9 @@
+icons/
+*.bin
+*.dcx
+*.hks
+*.tpf
+*.dds
+*.zip
+__pycache__/
+local.html

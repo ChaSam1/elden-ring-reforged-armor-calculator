@@ -1,0 +1,272 @@
+v0.5.0 public package tests (current run)
+balanced 41 46 12 ms
+physical 41 46 9 ms
+elemental 37.5 31 1 ms
+fire 40.7 38 2 ms
+poise 40.9 51 1 ms
+bleed 40.9 40 2 ms
+lightest 12.7 20 0 ms
+All checks passed.
+50 weighted optimizer exhaustive comparisons, frame and effect checks passed.
+Weapon weight and replacement tests passed.
+Exact 33.3 balanced 18.2 2 ms
+Exact 33.3 lightest 8.6 1 ms
+Exact 33.3 poise 17.3 0 ms
+Exact 33.3 weighted 18.2 1 ms
+Exact 66.6 balanced 51.4 8 ms
+Exact 66.6 lightest 18.3 3 ms
+Exact 66.6 poise 50.5 20 ms
+Exact 66.6 weighted 51.3 10 ms
+Exact 100 balanced 64.8 7 ms
+Exact 100 lightest 31.6 25 ms
+Exact 100 poise 64.6 9 ms
+Exact 100 weighted 64.7 6 ms
+Exact massive balanced 107.2 1 ms
+Exact massive lightest 35 34 ms
+Exact massive poise 105 1 ms
+Exact massive weighted 106 1 ms
+100 additional exact-range exhaustive comparisons and full-catalog frame tests passed.
+hp [
+  'Champion Headband',
+  'Champion Pauldron',
+  'Champion Bracers',
+  'Champion Gaiters'
+] 1.0509453369140622
+fp [
+  "St. Trina's Blossom",
+  'Raya Lucarian Robe',
+  'Sorcerer Manchettes',
+  'Depraved Perfumer Trousers'
+] 1.0851493380000001
+stamina [
+  'Kaiden Helm',
+  'Kaiden Tunic',
+  'Kaiden Gauntlets',
+  'Kaiden Trousers'
+] 1.0613635506249994
+evasion [ 'Iron Helmet', 'Scale Armor', 'Iron Gauntlets', 'Leather Trousers' ] 0.8852928099999999
+dragon_communion [
+  'Drake Knight Helm (Altered)',
+  'Drake Knight Armor (Altered)',
+  'Drake Knight Gauntlets',
+  'Drake Knight Greaves'
+] 1.08243216
+aberrant [
+  "Alberich's Pointed Hat",
+  "Alberich's Robe (Altered)",
+  "Alberich's Bracers",
+  'Warrior Greaves'
+] 1.061208
+storm [ 'Exile Hood', 'Exile Armor', 'Exile Gauntlets', 'Exile Greaves' ] 1.1038128906249998
+crossbow [
+  'Page Hood',
+  'High Page Clothes (Altered)',
+  'War Surgeon Gloves',
+  'Page Trousers'
+] 1.061208
+mounted_melee [
+  "Night's Cavalry Helm (Altered)",
+  "Night's Cavalry Armor (Altered)",
+  "Night's Cavalry Gauntlets",
+  "Night's Cavalry Greaves"
+] 1.1255088100000001
+medium_bow [
+  'Blue Silver Mail Hood',
+  'Blue Silver Mail Armor (Altered)',
+  'Blue Silver Bracelets',
+  'Blue Silver Mail Skirt'
+] 1.08243216
+night [
+  'Nox Monk Hood (Altered)',
+  'Nox Monk Armor (Altered)',
+  'Nox Bracelets',
+  'Nox Greaves'
+] 1.08243216
+erdtree [
+  'Guardian Mask',
+  'Guardian Garb',
+  'Guardian Bracers',
+  'Guardian Greaves'
+] 1.08243216
+giants_flame [
+  'Fire Monk Hood',
+  'Fire Monk Armor',
+  'Fire Monk Gauntlets',
+  'Fire Monk Greaves'
+] 1.08243216
+godslayer [
+  'Blackflame Monk Hood',
+  'Blackflame Monk Armor',
+  'Blackflame Monk Gauntlets',
+  'Blackflame Monk Greaves'
+] 1.08243216
+bestial [
+  'Vulgar Militia Helm',
+  'Vulgar Militia Armor',
+  'Vulgar Militia Gauntlets',
+  'Vulgar Militia Greaves'
+] 1.08243216
+rot [ 'Sage Hood', 'Sage Robe', "Brave's Bracer", 'Sage Trousers' ] 1.061208
+gravity [
+  "Radahn's Redmane Helm",
+  'Gold Tattoo (Chest)',
+  "Radahn's Gauntlets",
+  "Radahn's Greaves"
+] 1.0456783749999996
+full_moon [
+  "Queen's Crescent Crown",
+  "Queen's Robe",
+  "Queen's Bracelets",
+  "Queen's Leggings"
+] 1.0613635506249994
+perfume [
+  'Depraved Perfumer Headscarf',
+  'Depraved Perfumer Robe (Altered)',
+  'Depraved Perfumer Gloves',
+  'Depraved Perfumer Trousers'
+] 1.08243216
+sorcery_heavy [
+  'Astrologer Hood',
+  'Astrologer Robe (Altered)',
+  'Astrologer Gloves',
+  'Astrologer Trousers'
+] 1.1038128906249998
+incant_heavy [
+  'Prophet Blindfold',
+  'Prophet Robe (Altered)',
+  'Perfumer Gloves',
+  'Prophet Trousers'
+] 1.0768906249999999
+jump [ 'Skeletal Mask', 'Bandit Garb', 'Bandit Manchettes', 'Bandit Boots' ] 1.1038128906249998
+wraith [
+  'Omen Helm',
+  'Gold Tattoo (Chest)',
+  'Omen Gauntlets',
+  'Soiled Loincloth'
+] 1.050625
+carian [
+  'Carian Knight Helm',
+  'Carian Knight Armor (Altered)',
+  'Carian Knight Gauntlets',
+  'Carian Knight Greaves'
+] 1.08243216
+cold [
+  'Snow Witch Hat',
+  'Snow Witch Robe (Altered)',
+  "Brave's Bracer",
+  'Snow Witch Skirt'
+] 1.061208
+fundamentalist [
+  'Radiant Gold Mask',
+  "Goldmask's Rags",
+  'Gold Bracelets',
+  'Kaiden Trousers'
+] 1.061208
+kick [ 'Black Hood', 'Leather Armor', 'Leather Gloves', 'Leather Boots' ] 1.1038128906249998
+death [
+  "Fia's Hood",
+  'Gold Tattoo (Chest)',
+  "Lusat's Manchettes",
+  'Leather Trousers'
+] 1.02
+critical [
+  'Highwayman Hood',
+  'Highwayman Cloth Armor',
+  'Highwayman Gauntlets',
+  'Soiled Loincloth'
+] 1.124864
+mounted_spell [
+  "Gaius's Helm",
+  'Gold Tattoo (Chest)',
+  "Gaius's Gauntlets",
+  "Gaius's Greaves"
+] 1.0768906249999999
+finger [
+  'High Priest Hat',
+  'Finger Robe',
+  'High Priest Gloves',
+  'High Priest Undergarments'
+] 1.08243216
+dance [
+  "Dancer's Hood",
+  "Dancer's Dress (Altered)",
+  "Young Lion's Gauntlets",
+  "Dancer's Trousers"
+] 1.0768906249999999
+greatbow [
+  "Igon's Helm (Altered)",
+  "Igon's Armor (Altered)",
+  "Igon's Gauntlets",
+  "Igon's Loincloth"
+] 1.08243216
+heavy [
+  'Messmer Soldier Helm',
+  'Messmer Soldier Armor (Altered)',
+  'Messmer Soldier Gauntlets',
+  'Messmer Soldier Greaves'
+] 1.08243216
+ghostflame [
+  'Gravebird Helm',
+  'Gravebird Armor',
+  'Gravebird Bracelets',
+  'Gravebird Anklets'
+] 1.08243216
+skill [
+  'Silver Grooved Helm',
+  'Silver Grooved Armor (Altered)',
+  'Silver Grooved Gauntlets',
+  'Silver Grooved Greaves'
+] 1.0613635506249994
+stance [
+  "Leontiel's Hat (Altered)",
+  "Leontiel's Armor",
+  "Leontiel's Leather Gloves",
+  "Leontiel's Boots"
+] 1.1038128906249998
+chain_final [
+  'Steel Helm',
+  'Gold Tattoo (Chest)',
+  'Steel Gauntlets',
+  'Steel Greaves'
+] 1.0768906249999999
+lusat [
+  "Lusat's Glintstone Crown",
+  "Lusat's Robe",
+  "Lusat's Manchettes",
+  'Soiled Loincloth'
+] 1.082016
+azur [
+  "Azur's Glintstone Crown",
+  "Azur's Glintstone Robe",
+  "Azur's Manchettes",
+  'Soiled Loincloth'
+] 1.082016
+attack_move [ 'Chain Coif', 'Chain Armor', 'Gauntlets', 'Chain Leggings' ] 1.1038128906249998
+dryleaf_speed [
+  "Dane's Hat",
+  'Dryleaf Robe (Altered)',
+  'Dryleaf Arm Wraps',
+  'Dryleaf Cuissardes'
+] 1.08243216
+fp_regen [
+  "Nomadic Merchant's Chapeau",
+  'Battlemage Robe',
+  'Battlemage Manchettes',
+  'Battlemage Legwraps'
+] 1.0768906249999999
+skill_fp [
+  'Ash-of-War Scarab',
+  'Gold Tattoo (Chest)',
+  'Beast Champion Gauntlets',
+  'Beast Champion Greaves'
+] 0.82134565
+220 passive-objective exhaustive comparisons and known-value checks passed.
+Verification fixtures passed: 10 armor HP/stamina readings, 2 mixed HP predictions, unverified/mixed labels, conditional speed order, deduplication, display-only guard.
+
+Tutorial opening, switching, closing, focus, preserved build, no horizontal overflow at 1280/390/320px, no JS errors.
+Exact frame UI passed: four choices, ranges, lightest goal, impossible cases, suggestion application, legacy imports.
+Expanded passive UI: 44 objectives, filter, five new optimization goals, scarab penalty, exact frame, no JS errors.
+Verification UI: Champion, Kaiden, Bloodhound, mixed conditional speed, filters and objective exclusion; no JS errors.
+Passive UI passed: four numeric objectives, summary, exact frame, help, no JS errors.
+
+Hosted navigation blocked by environment: net::ERR_BLOCKED_BY_ADMINISTRATOR. Live share/persistence remain unverified.
