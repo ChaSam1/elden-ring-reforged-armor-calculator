@@ -27,7 +27,7 @@ Most of the data comes directly from the Reforged game files. Some passive effec
 
 Not every passive effect has been fully mapped yet, and some calculations, such as Faith-based poise scaling, still need further testing. I've tried to make it clear within the calculator which values have been verified and which are estimates.
 
-The public version currently uses placeholder icons and effect summaries instead of the original game artwork and item descriptions. DLC filtering is also limited at the moment.
+The calculator includes in-game armor icons, although a few are currently missing. Original item descriptions are replaced with effect summaries, and DLC filtering is still limited at the moment.
 
 If you notice anything that doesn't match what you're seeing in-game, please let me know.
 

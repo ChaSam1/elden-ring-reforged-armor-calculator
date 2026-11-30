@@ -2,7 +2,7 @@
 
 - Retains v0.4.3 gameplay formulas, exact frame constraints, passive mappings and tutorials.
 - Adds release documentation, mod update workflow and link to the weapon calculator project.
-- Public package omits extracted artwork and verbatim item descriptions pending permission; local build retains both.
+- Public package includes 754 armor icons after permission confirmation; 19 missing icon IDs use placeholders. Verbatim item descriptions remain excluded.
 - Known limitations remain: partial passive coverage, experimental Faith/FP and damage stacking, provisional set and availability data.
 
 ## v0.4.3 — Tutorials and release polish

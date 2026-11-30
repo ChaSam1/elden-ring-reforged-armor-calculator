@@ -1,12 +1,12 @@
 # GitHub publication
 
-Proposed repository: `ChaSam1/elden-ring-armor-calculator`, branch `main`. The expected Pages URL is `https://chasam1.github.io/elden-ring-armor-calculator/` once configured. Review rights before making the repository public. Create an empty repository on GitHub (no initial README/license/gitignore), extract the **public** ZIP, and open Git Bash in that folder. If the repository already exists with content, clone it instead and merge the reviewed files; do not force push.
+Repository: `ChaSam1/elden-ring-reforged-armor-calculator`, branch `main`. The expected Pages URL is `https://chasam1.github.io/elden-ring-reforged-armor-calculator/` once configured. Review rights before making the repository public. Create an empty repository on GitHub (no initial README/license/gitignore), extract the **public** ZIP, and open Git Bash in that folder. If the repository already exists with content, clone it instead and merge the reviewed files; do not force push.
 
 ```sh
 git init -b main
 git add .
 git commit -m "Release armor calculator v0.5.0"
-git remote add origin https://github.com/ChaSam1/elden-ring-armor-calculator.git
+git remote add origin https://github.com/ChaSam1/elden-ring-reforged-armor-calculator.git
 git push -u origin main
 ```
 
