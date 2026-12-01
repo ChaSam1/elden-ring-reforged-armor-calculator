@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.3 — Direct passive dropdown search
+
+- Type directly in passive selectors instead of using a separate Search button.
+- Search recognizes guarding/guard, deflecting/deflect, and descriptive wording such as “boosting guarding stability when deflecting.”
+- Verified the existing Guard stability on deflect category is searchable by Land of Reeds and White Reed armor names in primary, weighted, required and armory selectors. Its numerical strength remains unverified.
+- Retain keyboard navigation, selected values, build import compatibility, mobile layout and all optimizer constraints.
+- Refresh the search assets on deployment and update the tutorials. No gameplay data or formulas changed.
+
 ## v0.5.2 — Searchable passives and expanded effect coverage
 
 - Search passive dropdowns by effect name, armor name, and common terms such as bleed and regen. Search is available in the main goal, advanced priorities and requirements, custom effect tags, and armory filters.

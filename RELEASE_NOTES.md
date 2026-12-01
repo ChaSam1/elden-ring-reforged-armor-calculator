@@ -1,13 +1,7 @@
-# v0.5.2 — Searchable Passives and Expanded Effect Coverage
+# v0.5.3 — Passive search fix
 
-Passive dropdowns are now searchable by effect name, armor name, and common terms. I've also expanded the list of passive effects to make it easier to build around the bonuses you're looking for.
+Passive selectors now let you type directly into the dropdown instead of opening a separate search button. Searching for Land of Reeds, deflecting, or guarding stability will find the existing Guard stability on deflect effect. This also works for weighted priorities, required passives and armory filters.
 
-- Added 8 numerical passive objectives (52 in total).
-- Added 82 matching-piece passive categories, including effects that don't yet have verified numerical values.
-- Improved passive filtering in the armor database and advanced optimization controls.
-- Advanced multi-objective optimization remains optional and disabled by default. Existing build codes remain compatible.
+The effect is still matching-piece only because its numerical strength is unverified. No armor statistics, stacking formulas or optimization rules changed.
 
-Some passive values and stacking rules still need further testing. Effects without a reliable numerical mapping can be used as matching-piece requirements without guessing their strength. Feedback and corrections are welcome.
-
-**Supported Reforged version:** 2.3.10.1  
-**Release status:** Beta
+**Supported Reforged version:** 2.3.10.1

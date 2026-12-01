@@ -1,6 +1,6 @@
 # Maintaining the armor calculator
 
-The current baseline is Reforged 2.3.10.1 and calculator v0.5.2. Do not change displayed version until the new data has been reviewed.
+The current baseline is Reforged 2.3.10.1 and calculator v0.5.3. Do not change displayed version until the new data has been reviewed.
 
 1. Archive the old local source package and obtain the new regulation.bin, English item/menu message archives, player HKS scripts and changelog from your own installed mod. Keep these private. If icons change, extract new DDS files locally using WitchyBND and convert them using the supplied local conversion script.
 2. Compare parameter layouts and special-effect IDs. The previous extractor/refiner targets the observed layout, not arbitrary future versions. Run the local `extract_armor.py regulation.bin output_directory` only if the layout is supported. Use the new English text to match armor IDs, slots, set groupings and tags; regenerate the named/index intermediate JSON from the extracted rows. Review new, removed, conflicting and duplicate entries. `data/refine.py` accepts an index ZIP, raw parameter ZIP, and output ZIP; see its docstring. This naming/index step is currently manual; there is no fully automated patch updater.

@@ -1,19 +1,23 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import sys
+import sys,re
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(viewport={'width':1280,'height':900}); page.set_default_timeout(5000); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.set_content(Path(sys.argv[1]).read_text(),wait_until='domcontentloaded',timeout=30000)
- def choose(select,query,label):
-  root=page.locator(select).locator('..');root.locator('.select-search-trigger').click(); root.locator('input[type=search]').fill(query); root.locator('.select-search-option').filter(has_text=label).first.click()
- choose('#goal','gelmir','HP recovery on enemy defeat');assert page.locator('#goal').input_value()=='effect:kill_hp';assert 'Maximizes matching armor pieces only' in page.locator('#passiveGoalHelp').inner_text()
- page.click('#optimize');assert page.evaluate('items().filter(a=>presenceMatch(a,"kill_hp")).length')==4
- choose('#goal','balanced','Balanced negation');page.check('#multiEnabled');page.click('#addMultiRequirement');choose('#multiRequirements select[data-field=key]','bleed','Reduced damage from blood loss');assert page.locator('#multiRequirements select[data-field=key]').input_value()=='effect:bleed_taken';assert page.locator('#multiRequirements select[data-field=kind] option').count()==1
- page.click('#addMultiWeight');choose('#multiWeights select[data-field=key]','item discovery','Item discovery');page.click('#optimize');assert page.evaluate('E.meets(items(),multi.requirements.map(requirementValue))');assert page.evaluate('E.frame(otherWeight()+E.totals(items()).weight)==="Balanced"')
- code=page.evaluate('JSON.stringify(buildData())');page.evaluate('(s)=>loadBuild(JSON.parse(s))',code);assert page.locator('#multiWeights select[data-field=key]').input_value()=='effect:discovery'
- choose('#numericFilter','operatic','Elemental stone');assert page.locator('#numericFilter').input_value()=='operatic';assert 'Operatic Headdress' in page.locator('#rows').inner_text();assert '4.00%' in page.locator('#rows').inner_text()
- root=page.locator('#goal').locator('..');root.locator('.select-search-trigger').click();root.locator('input[type=search]').fill('nonsensezz');assert 'No matching options' in root.locator('.select-search-results').inner_text();root.locator('input[type=search]').press('Escape');assert not root.locator('.select-search-panel').is_visible();assert page.locator('#goal').input_value()=='balanced'
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(viewport={'width':1280,'height':900});page.set_default_timeout(5000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ html=Path(sys.argv[1]).read_text();html=re.sub(r'window\.EMBEDDED_ICONS=\{.*?\};', 'window.EMBEDDED_ICONS={};',html,count=1)
+ page.set_content(html,wait_until='domcontentloaded',timeout=30000)
+ def choose(selector,query,label):
+  root=page.locator(selector).locator('..');box=root.locator('input[type=search]');box.click();box.fill(query);root.locator('.select-search-option').filter(has_text=label).first.click();return root
+ for q in ['land of reeds','guarding stability when deflecting','boosting guarding stability when deflecting','deflect','white reed']:
+  choose('#goal',q,'Guard stability on deflect');assert page.locator('#goal').input_value()=='effect:deflect',q
+ choose('#goal','balanced','Balanced negation');page.check('#multiEnabled');page.click('#addMultiRequirement');choose('#multiRequirements select[data-field=key]','land of reeds','Guard stability on deflect');assert page.locator('#multiRequirements select[data-field=key]').input_value()=='effect:deflect';assert page.locator('#multiRequirements select[data-field=kind] option').count()==1
+ page.click('#optimize');assert page.evaluate('E.meets(items(),multi.requirements.map(requirementValue))');assert page.evaluate('E.frame(otherWeight()+E.totals(items()).weight)==="Balanced"')
+ page.click('#addMultiWeight');choose('#multiWeights select[data-field=key]','deflecting','Guard stability on deflect');assert page.locator('#multiWeights select[data-field=key]').input_value()=='effect:deflect'
+ code=page.evaluate('JSON.stringify(buildData())');page.evaluate('(s)=>loadBuild(JSON.parse(s))',code);assert page.locator('#multiWeights select[data-field=key]').input_value()=='effect:deflect';assert 'Guard stability' in page.locator('#multiWeights .select-search-input').input_value()
+ choose('#numericFilter','land of reeds','Guard stability on deflect');assert page.locator('#numericFilter').input_value()=='effect:deflect';assert 'Land of Reeds' in page.locator('#rows').inner_text();assert '8 / 782' in page.locator('#results').inner_text()
+ choose('#goal','bleed','Reduced damage from blood loss');assert page.locator('#goal').input_value()=='effect:bleed_taken'
+ root=page.locator('#goal').locator('..');box=root.locator('input[type=search]');box.click();box.fill('nonsensezz');assert 'No matching options' in root.locator('.select-search-results').inner_text();box.press('Escape');assert not root.locator('.select-search-panel').is_visible();assert page.locator('#goal').input_value()=='effect:bleed_taken'
+ box.click();box.fill('land of reeds');box.press('ArrowDown');box.press('Enter');assert page.locator('#goal').input_value()=='effect:deflect'
  for width in [390,320]:
-  page.set_viewport_size({'width':width,'height':800});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width;root.locator('.select-search-trigger').click();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width;root.locator('input[type=search]').press('Escape')
+  page.set_viewport_size({'width':width,'height':800});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width;box.click();box.fill('deflect');assert root.locator('.select-search-option').filter(has_text='Guard stability on deflect').is_visible();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width;box.press('Escape')
  assert not errors,errors
- print('Search by armor names, synonyms, numeric and count goals, count-only mandatory/weighted settings, build import, library filter, no-match, Escape and responsive layouts passed.');b.close()
+ print('Direct typing: Land of Reeds, White Reed, full deflect wording, primary/required/weighted/filter controls, feasible build, imported settings, keyboard selection, no-match, and mobile layouts passed (embedded icons omitted).');b.close()

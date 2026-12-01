@@ -322,3 +322,6 @@ Verification fixtures passed: 10 armor HP/stamina readings, 2 mixed HP predictio
 
 === node test-catalog.js ===
 Catalog references, eight new objective metadata, selected numerical rates, count-only constraints and impossible requirement passed.
+
+
+v0.5.3 targeted search regression (Chromium; embedded icons omitted): PASS. Direct search for Land of Reeds, White Reed and full deflect wording; primary/weighted/mandatory/filter, exact frame, saved settings, keyboard, desktop and mobile. All five Node regression suites rerun successfully. Hosted deployment not tested.
