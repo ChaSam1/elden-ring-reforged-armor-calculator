@@ -1,3 +1,11 @@
+## v0.5.4 — Balanced multi-objective optimization
+
+- Add three opt-in advanced strategies: balanced objectives, original maximum combined score, and require every positively weighted passive. New advanced builds default to balanced; old enabled build codes retain combined scoring.
+- Compute individually achievable objective maxima under the current frame, weight, poise, locks, filters, mode and required passives. Balanced utility favors improvements to weaker objectives using a weighted logarithm with a 5% floor; negative score ranges are shifted from the feasible minimum.
+- Add objective performance indicators and mapped passive/count comparisons between baseline and current builds.
+- Preserve exact frame limits, existing normal optimization, searchable selectors and the underlying armor data. Balanced search has a 5 million node work limit; if exceeded, it reports the limit and leaves the build unchanged.
+- Add 180 exhaustive balanced comparisons and browser regression coverage for the Land of Reeds / Messmer example, strategy selection, performance, persistence, and mobile layouts.
+
 # Changelog
 
 ## v0.5.3 — Direct passive dropdown search

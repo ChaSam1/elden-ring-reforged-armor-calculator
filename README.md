@@ -7,7 +7,7 @@ I originally made this calculator for my own theorycrafting. I couldn't find an 
 The idea is to make it easier to experiment with different armor combinations without having to constantly swap equipment around in-game.
 
 **Supported Reforged version:** 2.3.10.1  
-**Calculator version:** v0.5.3 (Beta)
+**Calculator version:** v0.5.4 (Beta)
 
 ## Features
 
@@ -16,6 +16,7 @@ The idea is to make it easier to experiment with different armor combinations wi
 - Optimize armor for a specific frame: Nimble, Balanced, Solid, or Massive.
 - Set your own optimization priorities.
 - Optionally combine multiple optimization goals or require specific passive effects. For example, maximize damage negation while keeping bonuses to jump attacks or stamina.
+- Choose between balanced objectives, the original combined score, or requiring every weighted passive. See how well each objective was met and compare passive effects between builds.
 - Click a passive dropdown and type to search by effect, armor name, or common terms. For example, search for Land of Reeds or deflecting to find Guard stability on deflect.
 - Lock individual armor pieces you want to keep in your build.
 - Optimize an entire set, a specific armor slot, or look for individual upgrades.

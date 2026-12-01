@@ -1,7 +1,12 @@
-# v0.5.3 — Passive search fix
+# v0.5.4 — Balanced multi-objective optimization
 
-Passive selectors now let you type directly into the dropdown instead of opening a separate search button. Searching for Land of Reeds, deflecting, or guarding stability will find the existing Guard stability on deflect effect. This also works for weighted priorities, required passives and armory filters.
+Advanced optimization now offers three strategies: Balanced objectives, Maximum combined score, and Require every selected passive. Balanced objectives is the default for new advanced builds and favors improving weaker goals instead of sacrificing an entire passive for another goal. Existing saved advanced builds keep the original combined strategy unless changed manually.
 
-The effect is still matching-piece only because its numerical strength is unverified. No armor statistics, stacking formulas or optimization rules changed.
+- Objective performance is measured against the best individually achievable scores under the current constraints.
+- Passive effects are included in baseline comparisons, including matching-piece counts for effects without confirmed numerical values.
+- Exact frame limits, locks, mandatory requirements and the existing normal optimizer are retained.
+- Advanced optimization remains disabled by default.
+
+Experimental effects are still estimates. The balanced search reports a work limit rather than returning an unproven optimal build if the search becomes too large.
 
 **Supported Reforged version:** 2.3.10.1
