@@ -7,7 +7,7 @@ I originally made this calculator for my own theorycrafting. I couldn't find an 
 The idea is to make it easier to experiment with different armor combinations without having to constantly swap equipment around in-game.
 
 **Supported Reforged version:** 2.3.10.1  
-**Calculator version:** v0.5.0 (Beta)
+**Calculator version:** v0.5.2 (Beta)
 
 ## Features
 
@@ -15,17 +15,21 @@ The idea is to make it easier to experiment with different armor combinations wi
 - Compare damage negation, poise, resistances, weight, and passive effects.
 - Optimize armor for a specific frame: Nimble, Balanced, Solid, or Massive.
 - Set your own optimization priorities.
+- Optionally combine multiple optimization goals or require specific passive effects. For example, maximize damage negation while keeping bonuses to jump attacks or stamina.
+- Search passive dropdowns by effect, armor name, or common terms such as bleed and regen.
 - Lock individual armor pieces you want to keep in your build.
 - Optimize an entire set, a specific armor slot, or look for individual upgrades.
 - Save, compare, and share builds.
 
-There are also simple and advanced tutorials built into the calculator if you're unsure how something works.
+There are also simple and advanced tutorials built into the calculator if you're unsure how something works. Advanced multi-objective optimization is off by default.
 
 ## Accuracy and Known Issues
 
 Most of the data comes directly from the Reforged game files. Some passive effects and stacking interactions have been tested in-game, while others are still experimental.
 
 Not every passive effect has been fully mapped yet, and some calculations, such as Faith-based poise scaling, still need further testing. I've tried to make it clear within the calculator which values have been verified and which are estimates.
+
+You can still search for and require many effects whose exact values aren't known. For those effects, the calculator counts matching armor pieces rather than guessing a percentage. Missing numerical data doesn't mean an armor piece has no effect.
 
 The calculator includes in-game armor icons, although a few are currently missing. Original item descriptions are replaced with effect summaries, and DLC filtering is still limited at the moment.
 

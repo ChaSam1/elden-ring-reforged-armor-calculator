@@ -1,13 +1,41 @@
-# GitHub publication
+# Publishing updates
 
-Repository: `ChaSam1/elden-ring-reforged-armor-calculator`, branch `main`. The expected Pages URL is `https://chasam1.github.io/elden-ring-reforged-armor-calculator/` once configured. Review rights before making the repository public. Create an empty repository on GitHub (no initial README/license/gitignore), extract the **public** ZIP, and open Git Bash in that folder. If the repository already exists with content, clone it instead and merge the reviewed files; do not force push.
+- Repository: [ChaSam1/elden-ring-reforged-armor-calculator](https://github.com/ChaSam1/elden-ring-reforged-armor-calculator)
+- Branch: `main`
+- Website: <https://chasam1.github.io/elden-ring-reforged-armor-calculator/>
 
-```sh
-git init -b main
-git add .
-git commit -m "Release armor calculator v0.5.0"
-git remote add origin https://github.com/ChaSam1/elden-ring-reforged-armor-calculator.git
-git push -u origin main
+## Updating an existing clone
+
+Open Git Bash in the local repository folder. On the maintainer's Windows PC the checkout is currently `D:/GITHUB/elden-ring-reforged-armor-calculator`.
+
+```bash
+cd /d/GITHUB/elden-ring-reforged-armor-calculator
+git rev-parse --show-toplevel
+git remote -v
+git status --short
 ```
 
-Under Settings → Pages, select Deploy from a branch, `main`, `/(root)`, Save. Once the site is deployed, open it, check tutorials, exact frames, build sharing and local persistence. Then `git tag -a v0.5.0 -m "First public beta"` and `git push origin v0.5.0`. Create the GitHub Release using that tag and the changelog. Do not attach the private local ZIP. Link back to the armor site from the weapon calculator only after verifying the live URL.
+Confirm the root is the calculator directory (not the Windows user directory) and the origin is the repository above. If the working tree is clean, pull before extracting the new update files:
+
+```bash
+git pull --ff-only origin main
+```
+
+Extract the update into the repository root and review `git status --short`. Run the tests described in [UPDATE_GUIDE.md](UPDATE_GUIDE.md), then stage only the reviewed public files and commit. For v0.5.2:
+
+```bash
+git add .
+git diff --cached --stat
+git commit -m "v0.5.2 - Searchable passives and expanded effect coverage"
+git push origin main
+```
+
+Do not run `git init` again in an existing clone, delete an unrelated lock file, or force push. If there is no Git repository in the dedicated directory, clone into a new empty folder first rather than initializing a parent directory.
+
+## Deployment and releases
+
+GitHub Pages uses Settings → Pages → Deploy from a branch → `main` → `/(root)`. Check the [Actions tab](https://github.com/ChaSam1/elden-ring-reforged-armor-calculator/actions) after pushing. Verify the website displays the correct version and test search, optimization, saving and sharing before tagging a release.
+
+Create a release from `main` on GitHub with the appropriate version tag and the corresponding changelog entry. For v0.5.2, see [RELEASE_NOTES.md](RELEASE_NOTES.md). Keep the beta designation while the calculator's remaining mechanics are being verified.
+
+Publish only reviewed public files. Approved icons may be included; raw game archives, private scripts, original descriptions, and private development packages should not be uploaded.

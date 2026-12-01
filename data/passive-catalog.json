@@ -1,0 +1,1638 @@
+{
+  "metrics": {
+    "discovery": {
+      "label": "Item discovery",
+      "pieces": 9,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "combat_fp": {
+      "label": "Passive FP regeneration in combat",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "kill_fp": {
+      "label": "FP recovery on enemy defeat",
+      "pieces": 3,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "kill_hp": {
+      "label": "HP recovery on enemy defeat",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "sleep_fp": {
+      "label": "FP regeneration while affected by sleep",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "rot_hp": {
+      "label": "HP recovery while afflicted by scarlet rot",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "near_rot_hp": {
+      "label": "HP recovery on nearby scarlet rot",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "low_hp_regen": {
+      "label": "HP regeneration below half health",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "great_rune_heal": {
+      "label": "Malenia Great Rune healing",
+      "pieces": 8,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "nonflask_heal": {
+      "label": "Non-flask healing for self and allies",
+      "pieces": 10,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "critical_bleed_heal": {
+      "label": "Healing after critical attacks or nearby blood loss",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "frost_taken": {
+      "label": "Reduced damage from frostbite",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "bleed_taken": {
+      "label": "Reduced damage from blood loss",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "madness_taken": {
+      "label": "Reduced damage from madness",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "status_taken": {
+      "label": "Reduced incoming status buildup",
+      "pieces": 8,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "counter_taken": {
+      "label": "Counter-hit damage reduction",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "black_flame_def": {
+      "label": "Damage negation near black flame",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "black_flame_stamina": {
+      "label": "Reduced stamina use near black flame",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "perfume_def": {
+      "label": "Damage negation after perfume use",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "perfume_poise": {
+      "label": "Poise after perfume use",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "perfume_fp": {
+      "label": "Reduced perfume FP cost",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "madness_def": {
+      "label": "Damage negation near madness",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "giant_def": {
+      "label": "Damage negation after Giants\u2019 Flame incantations",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "surrounded_def": {
+      "label": "Damage negation when surrounded",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "headshot_def": {
+      "label": "Headshot and impact damage reduction",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "physical_def": {
+      "label": "Physical defense (flat defense)",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "elemental_def": {
+      "label": "Elemental defense (flat defense)",
+      "pieces": 7,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "invisible_attack": {
+      "label": "Attack power while invisible",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "dragon_attack": {
+      "label": "Damage against dragons",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "undead_attack": {
+      "label": "Damage against Those Who Live in Death",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "divine_attack": {
+      "label": "Damage against divine enemies",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "bleed_attack": {
+      "label": "Attack power after nearby blood loss",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_poise": {
+      "label": "Weapon poise damage",
+      "pieces": 13,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_magic": {
+      "label": "Weapon magic attack power",
+      "pieces": 11,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_lightning": {
+      "label": "Weapon lightning attack power",
+      "pieces": 11,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_fire": {
+      "label": "Weapon fire attack power",
+      "pieces": 11,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_holy": {
+      "label": "Weapon holy attack power",
+      "pieces": 11,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "weapon_physical": {
+      "label": "Weapon physical attack power",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "magic_spell_skill": {
+      "label": "Magic spell and skill attack power",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "guard_feint": {
+      "label": "Guard counter and feint damage",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "guard_resist": {
+      "label": "Guard damage and status resistance",
+      "pieces": 9,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "guard_status": {
+      "label": "Status resistance while guarding",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "deflect": {
+      "label": "Guard stability on deflect",
+      "pieces": 8,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "dodge_attack": {
+      "label": "Dodge, duck and dash attack damage",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "slide_swap": {
+      "label": "Damage after slide swap attacks",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "jump_guard_holy": {
+      "label": "Holy damage of jump attacks and guard counters",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "jump_guard_stamina": {
+      "label": "Reduced stamina cost of jump attacks and guard counters",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attack_stamina": {
+      "label": "Reduced stamina cost of attacks",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "casting_speed": {
+      "label": "Casting speed after casting",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "support_fp": {
+      "label": "Reduced FP cost of area healing and support incantations",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "summon_fp": {
+      "label": "Reduced FP cost of summoning and enraging spirits",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "spell_skill_fp": {
+      "label": "Spell and skill alternating FP cost reduction",
+      "pieces": 7,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "stealth": {
+      "label": "Stealth effectiveness",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "warcry": {
+      "label": "Warcry effectiveness",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "envoy": {
+      "label": "Envoy Horn skill potency",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "ancestral": {
+      "label": "Ancestral Infant Head potency",
+      "pieces": 3,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "hefty_pot": {
+      "label": "Hefty throwing pot damage",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "rakshasa": {
+      "label": "Damage dealt (with damage taken penalty)",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "madness_move": {
+      "label": "Movement speed on nearby madness",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "fire_knight_skill": {
+      "label": "Fire Knight skill damage",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "spirit_enrage_heal": {
+      "label": "Healing after enraging a spirit ash",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "spirit_enrage_fp": {
+      "label": "Reduced FP cost after enraging a spirit ash",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "spirit_enrage_stamina": {
+      "label": "Reduced stamina cost after enraging a spirit ash",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "target_priority": {
+      "label": "Enemy target priority",
+      "pieces": 8,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "dual_primeval": {
+      "label": "Azur and Lusat sorcery damage",
+      "pieces": 1,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "divine_beast_storm": {
+      "label": "Storm intensity (Divine Beast invocation)",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "bleed_buildup": {
+      "label": "Blood loss buildup inflicted",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "frost_buildup": {
+      "label": "Frost buildup inflicted",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "rot_buildup": {
+      "label": "Scarlet rot buildup inflicted",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "sleep_buildup": {
+      "label": "Sleep buildup inflicted",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "poison_buildup": {
+      "label": "Poison buildup inflicted",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "madness_buildup": {
+      "label": "Madness buildup inflicted",
+      "pieces": 5,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "death_buildup": {
+      "label": "Death buildup inflicted",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "messmer_flame_presence": {
+      "label": "Messmer flame incantation and Fire Knight skill damage",
+      "pieces": 10,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_vigor": {
+      "label": "Vigor attribute increase",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_mind": {
+      "label": "Mind attribute increase",
+      "pieces": 2,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_endurance": {
+      "label": "Endurance attribute increase",
+      "pieces": 3,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_strength": {
+      "label": "Strength attribute increase",
+      "pieces": 4,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_dexterity": {
+      "label": "Dexterity attribute increase",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_intelligence": {
+      "label": "Intelligence attribute increase",
+      "pieces": 14,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_faith": {
+      "label": "Faith attribute increase",
+      "pieces": 10,
+      "source": "2.3.10.1 item description; presence only"
+    },
+    "attribute_arcane": {
+      "label": "Arcane attribute increase",
+      "pieces": 6,
+      "source": "2.3.10.1 item description; presence only"
+    }
+  },
+  "entries": {
+    "370000": [
+      "discovery"
+    ],
+    "370100": [
+      "discovery"
+    ],
+    "370300": [
+      "discovery"
+    ],
+    "371100": [
+      "discovery"
+    ],
+    "380000": [
+      "discovery"
+    ],
+    "380100": [
+      "discovery"
+    ],
+    "390000": [
+      "discovery"
+    ],
+    "390100": [
+      "discovery"
+    ],
+    "390300": [
+      "discovery"
+    ],
+    "590000": [
+      "combat_fp"
+    ],
+    "590100": [
+      "combat_fp"
+    ],
+    "590200": [
+      "combat_fp"
+    ],
+    "590300": [
+      "combat_fp"
+    ],
+    "591100": [
+      "combat_fp"
+    ],
+    "300000": [
+      "kill_fp"
+    ],
+    "300100": [
+      "kill_fp"
+    ],
+    "300300": [
+      "kill_fp"
+    ],
+    "1760000": [
+      "kill_hp"
+    ],
+    "1760100": [
+      "kill_hp"
+    ],
+    "1760200": [
+      "kill_hp"
+    ],
+    "1760300": [
+      "kill_hp"
+    ],
+    "1761100": [
+      "kill_hp"
+    ],
+    "1030000": [
+      "sleep_fp"
+    ],
+    "1030100": [
+      "sleep_fp"
+    ],
+    "340000": [
+      "rot_hp"
+    ],
+    "340100": [
+      "rot_hp"
+    ],
+    "340200": [
+      "rot_hp"
+    ],
+    "340300": [
+      "rot_hp"
+    ],
+    "341000": [
+      "rot_hp"
+    ],
+    "341100": [
+      "rot_hp"
+    ],
+    "963000": [
+      "near_rot_hp"
+    ],
+    "963100": [
+      "near_rot_hp"
+    ],
+    "690000": [
+      "low_hp_regen"
+    ],
+    "690100": [
+      "low_hp_regen"
+    ],
+    "690200": [
+      "low_hp_regen"
+    ],
+    "690300": [
+      "low_hp_regen"
+    ],
+    "770000": [
+      "great_rune_heal"
+    ],
+    "770100": [
+      "great_rune_heal"
+    ],
+    "770200": [
+      "great_rune_heal"
+    ],
+    "770300": [
+      "great_rune_heal"
+    ],
+    "771000": [
+      "great_rune_heal"
+    ],
+    "771100": [
+      "great_rune_heal"
+    ],
+    "772100": [
+      "great_rune_heal"
+    ],
+    "773100": [
+      "great_rune_heal"
+    ],
+    "900000": [
+      "nonflask_heal"
+    ],
+    "900100": [
+      "nonflask_heal"
+    ],
+    "900200": [
+      "nonflask_heal"
+    ],
+    "900300": [
+      "nonflask_heal"
+    ],
+    "901100": [
+      "nonflask_heal"
+    ],
+    "902000": [
+      "nonflask_heal"
+    ],
+    "902100": [
+      "nonflask_heal"
+    ],
+    "902300": [
+      "nonflask_heal"
+    ],
+    "903000": [
+      "nonflask_heal"
+    ],
+    "903100": [
+      "nonflask_heal"
+    ],
+    "680000": [
+      "critical_bleed_heal"
+    ],
+    "680100": [
+      "critical_bleed_heal"
+    ],
+    "680200": [
+      "critical_bleed_heal"
+    ],
+    "680300": [
+      "critical_bleed_heal"
+    ],
+    "681100": [
+      "critical_bleed_heal"
+    ],
+    "170000": [
+      "frost_taken"
+    ],
+    "170100": [
+      "frost_taken"
+    ],
+    "170200": [
+      "frost_taken"
+    ],
+    "170300": [
+      "frost_taken"
+    ],
+    "171100": [
+      "frost_taken"
+    ],
+    "650000": [
+      "bleed_taken"
+    ],
+    "650100": [
+      "bleed_taken"
+    ],
+    "650200": [
+      "bleed_taken"
+    ],
+    "650300": [
+      "bleed_taken"
+    ],
+    "651000": [
+      "bleed_taken"
+    ],
+    "652100": [
+      "bleed_taken"
+    ],
+    "250000": [
+      "madness_taken"
+    ],
+    "250100": [
+      "madness_taken"
+    ],
+    "250300": [
+      "madness_taken"
+    ],
+    "251100": [
+      "madness_taken"
+    ],
+    "1740100": [
+      "status_taken"
+    ],
+    "1740200": [
+      "status_taken"
+    ],
+    "1740300": [
+      "status_taken"
+    ],
+    "1810100": [
+      "status_taken"
+    ],
+    "1810200": [
+      "status_taken"
+    ],
+    "1810300": [
+      "status_taken"
+    ],
+    "1811100": [
+      "status_taken"
+    ],
+    "1870100": [
+      "status_taken"
+    ],
+    "640000": [
+      "counter_taken"
+    ],
+    "640100": [
+      "counter_taken"
+    ],
+    "640200": [
+      "counter_taken"
+    ],
+    "640300": [
+      "counter_taken"
+    ],
+    "641100": [
+      "counter_taken"
+    ],
+    "530000": [
+      "black_flame_def"
+    ],
+    "530100": [
+      "black_flame_def"
+    ],
+    "530200": [
+      "black_flame_def"
+    ],
+    "530300": [
+      "black_flame_def"
+    ],
+    "520000": [
+      "black_flame_stamina"
+    ],
+    "520100": [
+      "black_flame_stamina"
+    ],
+    "520200": [
+      "black_flame_stamina"
+    ],
+    "520300": [
+      "black_flame_stamina"
+    ],
+    "90000": [
+      "perfume_def"
+    ],
+    "90100": [
+      "perfume_def"
+    ],
+    "90200": [
+      "perfume_def"
+    ],
+    "90300": [
+      "perfume_def"
+    ],
+    "91100": [
+      "perfume_def"
+    ],
+    "1890000": [
+      "perfume_poise"
+    ],
+    "1890100": [
+      "perfume_poise"
+    ],
+    "1890200": [
+      "perfume_poise"
+    ],
+    "1890300": [
+      "perfume_poise"
+    ],
+    "100000": [
+      "perfume_fp"
+    ],
+    "100100": [
+      "perfume_fp"
+    ],
+    "100200": [
+      "perfume_fp"
+    ],
+    "100300": [
+      "perfume_fp"
+    ],
+    "101100": [
+      "perfume_fp"
+    ],
+    "150000": [
+      "madness_def"
+    ],
+    "150100": [
+      "madness_def"
+    ],
+    "150200": [
+      "madness_def"
+    ],
+    "150300": [
+      "madness_def"
+    ],
+    "151100": [
+      "madness_def"
+    ],
+    "360000": [
+      "giant_def"
+    ],
+    "360100": [
+      "giant_def"
+    ],
+    "360200": [
+      "giant_def"
+    ],
+    "360300": [
+      "giant_def"
+    ],
+    "361000": [
+      "giant_def"
+    ],
+    "361100": [
+      "giant_def"
+    ],
+    "940000": [
+      "surrounded_def"
+    ],
+    "940100": [
+      "surrounded_def"
+    ],
+    "940200": [
+      "surrounded_def"
+    ],
+    "940300": [
+      "surrounded_def"
+    ],
+    "941000": [
+      "surrounded_def"
+    ],
+    "440000": [
+      "headshot_def"
+    ],
+    "441000": [
+      "headshot_def"
+    ],
+    "140000": [
+      "physical_def"
+    ],
+    "140100": [
+      "physical_def"
+    ],
+    "140200": [
+      "physical_def"
+    ],
+    "140300": [
+      "physical_def"
+    ],
+    "910000": [
+      "elemental_def"
+    ],
+    "910100": [
+      "elemental_def"
+    ],
+    "910200": [
+      "elemental_def"
+    ],
+    "910300": [
+      "elemental_def"
+    ],
+    "911000": [
+      "elemental_def"
+    ],
+    "911100": [
+      "elemental_def"
+    ],
+    "914000": [
+      "elemental_def"
+    ],
+    "180000": [
+      "invisible_attack"
+    ],
+    "180100": [
+      "invisible_attack"
+    ],
+    "180200": [
+      "invisible_attack"
+    ],
+    "180300": [
+      "invisible_attack"
+    ],
+    "181100": [
+      "invisible_attack"
+    ],
+    "260000": [
+      "dragon_attack"
+    ],
+    "260100": [
+      "dragon_attack"
+    ],
+    "260200": [
+      "dragon_attack"
+    ],
+    "260300": [
+      "dragon_attack"
+    ],
+    "600000": [
+      "undead_attack"
+    ],
+    "600100": [
+      "undead_attack"
+    ],
+    "600200": [
+      "undead_attack"
+    ],
+    "600300": [
+      "undead_attack"
+    ],
+    "601100": [
+      "undead_attack"
+    ],
+    "760000": [
+      "divine_attack"
+    ],
+    "760100": [
+      "divine_attack"
+    ],
+    "760200": [
+      "divine_attack"
+    ],
+    "760300": [
+      "divine_attack"
+    ],
+    "761100": [
+      "divine_attack"
+    ],
+    "480100": [
+      "bleed_attack"
+    ],
+    "481100": [
+      "bleed_attack"
+    ],
+    "1700000": [
+      "weapon_poise"
+    ],
+    "1700100": [
+      "weapon_poise"
+    ],
+    "1700200": [
+      "weapon_poise"
+    ],
+    "1700300": [
+      "weapon_poise"
+    ],
+    "1770000": [
+      "weapon_poise"
+    ],
+    "1770100": [
+      "weapon_poise"
+    ],
+    "1770200": [
+      "weapon_poise"
+    ],
+    "1770300": [
+      "weapon_poise"
+    ],
+    "1771100": [
+      "weapon_poise"
+    ],
+    "1830000": [
+      "weapon_poise"
+    ],
+    "1830100": [
+      "weapon_poise"
+    ],
+    "1830200": [
+      "weapon_poise"
+    ],
+    "1830300": [
+      "weapon_poise"
+    ],
+    "1710000": [
+      "weapon_magic"
+    ],
+    "1710100": [
+      "weapon_magic"
+    ],
+    "1710200": [
+      "weapon_magic"
+    ],
+    "1710300": [
+      "weapon_magic"
+    ],
+    "1780000": [
+      "weapon_magic"
+    ],
+    "1780100": [
+      "weapon_magic"
+    ],
+    "1780200": [
+      "weapon_magic"
+    ],
+    "1780300": [
+      "weapon_magic"
+    ],
+    "1781100": [
+      "weapon_magic"
+    ],
+    "1840000": [
+      "weapon_magic"
+    ],
+    "1840100": [
+      "weapon_magic"
+    ],
+    "1720000": [
+      "weapon_lightning"
+    ],
+    "1720100": [
+      "weapon_lightning"
+    ],
+    "1720200": [
+      "weapon_lightning"
+    ],
+    "1720300": [
+      "weapon_lightning"
+    ],
+    "1790000": [
+      "weapon_lightning"
+    ],
+    "1790100": [
+      "weapon_lightning"
+    ],
+    "1790200": [
+      "weapon_lightning"
+    ],
+    "1790300": [
+      "weapon_lightning"
+    ],
+    "1791100": [
+      "weapon_lightning"
+    ],
+    "1850000": [
+      "weapon_lightning"
+    ],
+    "1850100": [
+      "weapon_lightning"
+    ],
+    "1730000": [
+      "weapon_fire"
+    ],
+    "1730100": [
+      "weapon_fire"
+    ],
+    "1730200": [
+      "weapon_fire"
+    ],
+    "1730300": [
+      "weapon_fire"
+    ],
+    "1800000": [
+      "weapon_fire"
+    ],
+    "1800100": [
+      "weapon_fire"
+    ],
+    "1800200": [
+      "weapon_fire"
+    ],
+    "1800300": [
+      "weapon_fire"
+    ],
+    "1801100": [
+      "weapon_fire"
+    ],
+    "1860000": [
+      "weapon_fire"
+    ],
+    "1860100": [
+      "weapon_fire"
+    ],
+    "1750000": [
+      "weapon_holy"
+    ],
+    "1750100": [
+      "weapon_holy"
+    ],
+    "1750200": [
+      "weapon_holy"
+    ],
+    "1750300": [
+      "weapon_holy"
+    ],
+    "1820000": [
+      "weapon_holy"
+    ],
+    "1820100": [
+      "weapon_holy"
+    ],
+    "1820200": [
+      "weapon_holy"
+    ],
+    "1820300": [
+      "weapon_holy"
+    ],
+    "1821100": [
+      "weapon_holy"
+    ],
+    "1880000": [
+      "weapon_holy"
+    ],
+    "1880100": [
+      "weapon_holy"
+    ],
+    "860000": [
+      "weapon_physical"
+    ],
+    "860100": [
+      "weapon_physical"
+    ],
+    "860200": [
+      "weapon_physical"
+    ],
+    "860300": [
+      "weapon_physical"
+    ],
+    "861100": [
+      "weapon_physical"
+    ],
+    "130000": [
+      "magic_spell_skill"
+    ],
+    "130100": [
+      "magic_spell_skill"
+    ],
+    "130200": [
+      "magic_spell_skill"
+    ],
+    "130300": [
+      "magic_spell_skill"
+    ],
+    "131000": [
+      "magic_spell_skill"
+    ],
+    "131100": [
+      "magic_spell_skill"
+    ],
+    "670000": [
+      "guard_feint"
+    ],
+    "670100": [
+      "guard_feint"
+    ],
+    "670200": [
+      "guard_feint"
+    ],
+    "670300": [
+      "guard_feint"
+    ],
+    "660000": [
+      "guard_resist"
+    ],
+    "660100": [
+      "guard_resist"
+    ],
+    "660200": [
+      "guard_resist"
+    ],
+    "660300": [
+      "guard_resist"
+    ],
+    "661100": [
+      "guard_resist"
+    ],
+    "1500000": [
+      "guard_resist"
+    ],
+    "1500100": [
+      "guard_resist"
+    ],
+    "1500200": [
+      "guard_resist"
+    ],
+    "1500300": [
+      "guard_resist"
+    ],
+    "5010000": [
+      "guard_status"
+    ],
+    "5010100": [
+      "guard_status"
+    ],
+    "5010200": [
+      "guard_status"
+    ],
+    "5010300": [
+      "guard_status"
+    ],
+    "870000": [
+      "deflect"
+    ],
+    "870100": [
+      "deflect"
+    ],
+    "870200": [
+      "deflect"
+    ],
+    "870300": [
+      "deflect"
+    ],
+    "871100": [
+      "deflect"
+    ],
+    "872100": [
+      "deflect"
+    ],
+    "872200": [
+      "deflect"
+    ],
+    "872300": [
+      "deflect"
+    ],
+    "5000000": [
+      "dodge_attack"
+    ],
+    "5000100": [
+      "dodge_attack"
+    ],
+    "5000200": [
+      "dodge_attack"
+    ],
+    "5000300": [
+      "dodge_attack"
+    ],
+    "5002100": [
+      "dodge_attack"
+    ],
+    "7100000": [
+      "slide_swap"
+    ],
+    "7100100": [
+      "slide_swap"
+    ],
+    "7100200": [
+      "slide_swap"
+    ],
+    "7100300": [
+      "slide_swap"
+    ],
+    "7101100": [
+      "slide_swap"
+    ],
+    "5150000": [
+      "jump_guard_holy",
+      "jump_guard_stamina"
+    ],
+    "5150100": [
+      "jump_guard_holy",
+      "jump_guard_stamina"
+    ],
+    "5150200": [
+      "jump_guard_holy",
+      "jump_guard_stamina"
+    ],
+    "5150300": [
+      "jump_guard_holy",
+      "jump_guard_stamina"
+    ],
+    "5090000": [
+      "attack_stamina"
+    ],
+    "5090100": [
+      "attack_stamina"
+    ],
+    "5090200": [
+      "attack_stamina"
+    ],
+    "5090300": [
+      "attack_stamina"
+    ],
+    "280000": [
+      "casting_speed"
+    ],
+    "280100": [
+      "casting_speed"
+    ],
+    "280200": [
+      "casting_speed"
+    ],
+    "280300": [
+      "casting_speed"
+    ],
+    "281100": [
+      "casting_speed"
+    ],
+    "270000": [
+      "support_fp"
+    ],
+    "270100": [
+      "support_fp"
+    ],
+    "270200": [
+      "support_fp"
+    ],
+    "270300": [
+      "support_fp"
+    ],
+    "271100": [
+      "support_fp"
+    ],
+    "780000": [
+      "summon_fp"
+    ],
+    "780100": [
+      "summon_fp"
+    ],
+    "780200": [
+      "summon_fp"
+    ],
+    "780300": [
+      "summon_fp"
+    ],
+    "781100": [
+      "summon_fp"
+    ],
+    "5182000": [
+      "summon_fp"
+    ],
+    "5260000": [
+      "spell_skill_fp"
+    ],
+    "5260100": [
+      "spell_skill_fp"
+    ],
+    "5260200": [
+      "spell_skill_fp"
+    ],
+    "5260300": [
+      "spell_skill_fp"
+    ],
+    "5261100": [
+      "spell_skill_fp"
+    ],
+    "5262100": [
+      "spell_skill_fp"
+    ],
+    "5263100": [
+      "spell_skill_fp"
+    ],
+    "880000": [
+      "stealth"
+    ],
+    "880100": [
+      "stealth"
+    ],
+    "880200": [
+      "stealth"
+    ],
+    "880300": [
+      "stealth"
+    ],
+    "881000": [
+      "stealth"
+    ],
+    "881100": [
+      "stealth"
+    ],
+    "460000": [
+      "warcry"
+    ],
+    "460100": [
+      "warcry"
+    ],
+    "460200": [
+      "warcry"
+    ],
+    "460300": [
+      "warcry"
+    ],
+    "461100": [
+      "warcry"
+    ],
+    "820000": [
+      "envoy"
+    ],
+    "301000": [
+      "ancestral"
+    ],
+    "301100": [
+      "ancestral"
+    ],
+    "301300": [
+      "ancestral"
+    ],
+    "5320000": [
+      "hefty_pot"
+    ],
+    "5160000": [
+      "rakshasa"
+    ],
+    "5160100": [
+      "rakshasa"
+    ],
+    "5160200": [
+      "rakshasa"
+    ],
+    "5160300": [
+      "rakshasa"
+    ],
+    "2020000": [
+      "madness_move"
+    ],
+    "5183000": [
+      "fire_knight_skill"
+    ],
+    "740000": [
+      "spirit_enrage_heal",
+      "attribute_vigor"
+    ],
+    "741000": [
+      "spirit_enrage_fp",
+      "attribute_mind"
+    ],
+    "743000": [
+      "spirit_enrage_stamina",
+      "attribute_endurance"
+    ],
+    "310000": [
+      "target_priority"
+    ],
+    "310100": [
+      "target_priority"
+    ],
+    "310300": [
+      "target_priority"
+    ],
+    "311100": [
+      "target_priority"
+    ],
+    "2000000": [
+      "target_priority"
+    ],
+    "2000100": [
+      "target_priority"
+    ],
+    "2000300": [
+      "target_priority"
+    ],
+    "2001100": [
+      "target_priority"
+    ],
+    "580300": [
+      "dual_primeval"
+    ],
+    "5252000": [
+      "divine_beast_storm",
+      "attribute_strength",
+      "attribute_dexterity"
+    ],
+    "5290000": [
+      "divine_beast_storm",
+      "attribute_strength",
+      "attribute_dexterity"
+    ],
+    "320000": [
+      "bleed_buildup"
+    ],
+    "320100": [
+      "bleed_buildup"
+    ],
+    "320300": [
+      "bleed_buildup"
+    ],
+    "321300": [
+      "bleed_buildup"
+    ],
+    "1070000": [
+      "frost_buildup"
+    ],
+    "1070100": [
+      "frost_buildup"
+    ],
+    "1070200": [
+      "frost_buildup"
+    ],
+    "1070300": [
+      "frost_buildup"
+    ],
+    "1130000": [
+      "rot_buildup"
+    ],
+    "1130100": [
+      "rot_buildup"
+    ],
+    "1130200": [
+      "rot_buildup"
+    ],
+    "1130300": [
+      "rot_buildup"
+    ],
+    "2010000": [
+      "rot_buildup"
+    ],
+    "5030000": [
+      "sleep_buildup"
+    ],
+    "5030100": [
+      "sleep_buildup"
+    ],
+    "5030200": [
+      "sleep_buildup"
+    ],
+    "5030300": [
+      "sleep_buildup"
+    ],
+    "5031100": [
+      "sleep_buildup"
+    ],
+    "5280000": [
+      "poison_buildup"
+    ],
+    "5280100": [
+      "poison_buildup"
+    ],
+    "5280200": [
+      "poison_buildup"
+    ],
+    "5280300": [
+      "poison_buildup"
+    ],
+    "950000": [
+      "madness_buildup"
+    ],
+    "950100": [
+      "madness_buildup"
+    ],
+    "950200": [
+      "madness_buildup"
+    ],
+    "950300": [
+      "madness_buildup"
+    ],
+    "951100": [
+      "madness_buildup"
+    ],
+    "5200000": [
+      "death_buildup"
+    ],
+    "5200100": [
+      "death_buildup"
+    ],
+    "5200200": [
+      "death_buildup"
+    ],
+    "5200300": [
+      "death_buildup"
+    ],
+    "5180000": [
+      "messmer_flame_presence"
+    ],
+    "5180100": [
+      "messmer_flame_presence"
+    ],
+    "5180200": [
+      "messmer_flame_presence"
+    ],
+    "5180300": [
+      "messmer_flame_presence"
+    ],
+    "5181100": [
+      "messmer_flame_presence"
+    ],
+    "5220000": [
+      "messmer_flame_presence"
+    ],
+    "5220100": [
+      "messmer_flame_presence"
+    ],
+    "5220200": [
+      "messmer_flame_presence"
+    ],
+    "5220300": [
+      "messmer_flame_presence"
+    ],
+    "5221000": [
+      "messmer_flame_presence"
+    ],
+    "5330000": [
+      "attribute_vigor"
+    ],
+    "7002000": [
+      "attribute_mind"
+    ],
+    "990000": [
+      "attribute_endurance",
+      "attribute_intelligence"
+    ],
+    "1080000": [
+      "attribute_endurance"
+    ],
+    "1000000": [
+      "attribute_strength",
+      "attribute_intelligence"
+    ],
+    "1084000": [
+      "attribute_strength"
+    ],
+    "832000": [
+      "attribute_dexterity",
+      "attribute_intelligence"
+    ],
+    "872000": [
+      "attribute_dexterity"
+    ],
+    "960000": [
+      "attribute_dexterity"
+    ],
+    "1083000": [
+      "attribute_dexterity"
+    ],
+    "830000": [
+      "attribute_intelligence"
+    ],
+    "831000": [
+      "attribute_intelligence"
+    ],
+    "833000": [
+      "attribute_intelligence"
+    ],
+    "834000": [
+      "attribute_intelligence",
+      "attribute_arcane"
+    ],
+    "837000": [
+      "attribute_intelligence",
+      "attribute_arcane"
+    ],
+    "1081000": [
+      "attribute_intelligence"
+    ],
+    "1600000": [
+      "attribute_intelligence",
+      "attribute_faith"
+    ],
+    "5184000": [
+      "attribute_intelligence"
+    ],
+    "5272000": [
+      "attribute_intelligence",
+      "attribute_faith",
+      "attribute_arcane"
+    ],
+    "7000000": [
+      "attribute_intelligence",
+      "attribute_faith"
+    ],
+    "7001000": [
+      "attribute_intelligence",
+      "attribute_faith"
+    ],
+    "810100": [
+      "attribute_faith"
+    ],
+    "811100": [
+      "attribute_faith"
+    ],
+    "812000": [
+      "attribute_faith"
+    ],
+    "812100": [
+      "attribute_faith"
+    ],
+    "961000": [
+      "attribute_faith"
+    ],
+    "1085000": [
+      "attribute_faith"
+    ],
+    "1060000": [
+      "attribute_arcane"
+    ],
+    "1082000": [
+      "attribute_arcane"
+    ],
+    "1090000": [
+      "attribute_arcane"
+    ]
+  },
+  "source": "Reforged 2.3.10.1 extracted English item descriptions; scope only, no numerical claims."
+}

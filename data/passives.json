@@ -513,6 +513,70 @@
       "stacking": "diminishing_speed",
       "objective": false,
       "scope": "Hypothetical all mapped armor triggers active: Marionette after taking damage; Bloodhound after nearby blood loss. No earlier counted speed buffs assumed. Other speed modifiers, trigger timing and final animation speed are excluded. Display only."
+    },
+    "blood_oath": {
+      "label": "Blood Oath and dynastic skill damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "watchful_spirits": {
+      "label": "Watchful and vengeful spirit damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "crucible": {
+      "label": "Crucible incantation and knight skill damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "roar": {
+      "label": "Roar art damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "causality": {
+      "label": "Causality incantation and skill damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "operatic": {
+      "label": "Elemental stone, rancorous hex and noxious mist damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "messmer_flame": {
+      "label": "Messmer flame incantation and Fire Knight skill damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "bear_communion": {
+      "label": "Bear Communion incantation damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked attack rate; activation and stacking not independently verified."
     }
   },
   "entries": {
@@ -3267,17 +3331,397 @@
         "verification": "source",
         "condition": "After nearby blood loss"
       }
+    ],
+    "5110000": [
+      {
+        "metric": "blood_oath",
+        "rate": 1.025,
+        "id": 6511000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5110100": [
+      {
+        "metric": "blood_oath",
+        "rate": 1.025,
+        "id": 6511000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5110200": [
+      {
+        "metric": "blood_oath",
+        "rate": 1.025,
+        "id": 6511000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5110300": [
+      {
+        "metric": "blood_oath",
+        "rate": 1.025,
+        "id": 6511000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5111100": [
+      {
+        "metric": "blood_oath",
+        "rate": 1.025,
+        "id": 6511000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5070000": [
+      {
+        "metric": "watchful_spirits",
+        "rate": 1.035,
+        "id": 6507000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5070100": [
+      {
+        "metric": "watchful_spirits",
+        "rate": 1.035,
+        "id": 6507000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5070200": [
+      {
+        "metric": "watchful_spirits",
+        "rate": 1.035,
+        "id": 6507000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5070300": [
+      {
+        "metric": "watchful_spirits",
+        "rate": 1.035,
+        "id": 6507000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "570000": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "570100": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "570200": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "570300": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "571000": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "571100": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "572100": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "573100": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5310000": [
+      {
+        "metric": "crucible",
+        "rate": 1.02,
+        "id": 6057000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "700000": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "700100": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "700200": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "700300": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "701000": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "702000": [
+      {
+        "metric": "roar",
+        "rate": 1.03,
+        "id": 6069999,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5340000": [
+      {
+        "metric": "causality",
+        "rate": 1.05,
+        "id": 6534000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5340100": [
+      {
+        "metric": "causality",
+        "rate": 1.05,
+        "id": 6534000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5340200": [
+      {
+        "metric": "causality",
+        "rate": 1.05,
+        "id": 6534000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5340300": [
+      {
+        "metric": "causality",
+        "rate": 1.05,
+        "id": 6534000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "7003000": [
+      {
+        "metric": "operatic",
+        "rate": 1.04,
+        "id": 6700300,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5180000": [
+      {
+        "metric": "messmer_flame",
+        "rate": 1.02,
+        "id": 6518000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5180100": [
+      {
+        "metric": "messmer_flame",
+        "rate": 1.02,
+        "id": 6518000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5180200": [
+      {
+        "metric": "messmer_flame",
+        "rate": 1.02,
+        "id": 6518000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5180300": [
+      {
+        "metric": "messmer_flame",
+        "rate": 1.02,
+        "id": 6518000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5181100": [
+      {
+        "metric": "messmer_flame",
+        "rate": 1.02,
+        "id": 6518000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5020000": [
+      {
+        "metric": "bear_communion",
+        "rate": 1.03,
+        "id": 6502000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5020100": [
+      {
+        "metric": "bear_communion",
+        "rate": 1.03,
+        "id": 6502000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5020200": [
+      {
+        "metric": "bear_communion",
+        "rate": 1.03,
+        "id": 6502000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5020300": [
+      {
+        "metric": "bear_communion",
+        "rate": 1.03,
+        "id": 6502000,
+        "source": "regulation + description",
+        "field": "physics/magic/fire/thunderAttackRate",
+        "verification": "experimental"
+      }
     ]
   },
   "coverage": {
-    "pieces": 252,
+    "pieces": 290,
     "total": 782,
     "references": 30,
     "counts": {
-      "evasion": 5,
-      "stamina": 6,
       "hp": 16,
       "fp": 5,
+      "stamina": 6,
+      "evasion": 5,
       "dragon_communion": 6,
       "aberrant": 6,
       "storm": 15,
@@ -3318,16 +3762,24 @@
       "dryleaf_speed": 5,
       "fp_regen": 3,
       "skill_fp": 6,
+      "physical_penalty": 1,
       "taken_slash": 5,
       "taken_strike": 5,
       "taken_pierce": 5,
       "taken_magic": 5,
       "taken_fire": 6,
       "taken_lightning": 5,
-      "physical_penalty": 1,
-      "conditional_speed": 8
+      "conditional_speed": 8,
+      "blood_oath": 5,
+      "watchful_spirits": 4,
+      "crucible": 9,
+      "roar": 6,
+      "causality": 4,
+      "operatic": 1,
+      "messmer_flame": 5,
+      "bear_communion": 4
     },
-    "objectives": 44
+    "objectives": 52
   },
   "scriptReferences": {
     "6004000": [

@@ -1,12 +1,24 @@
-# v0.5.0 release checklist
+# v0.5.2 release checklist
 
-- [x] Preserve v0.4.3 gameplay engine and mappings.
-- [x] Tutorials, support and credits.
-- [x] Prepare public edition with approved armor icons, without verbatim descriptions or raw archives.
-- [x] Document update and publishing procedures.
-- [x] Icon use confirmed by project owner.
-- [ ] Review permissions for remaining mod-derived material, mod name and original descriptions separately.
-- [ ] Review unresolved Faith, stacking, acquisition and slot limitations as community feedback arrives.
-- [ ] Select license for original code (no license chosen on owner's behalf).
-- [ ] Create/authorize separate GitHub repository and review public contents.
-- [ ] Push main, configure Pages, verify live URL and publish tag v0.5.0.
+## Prepared
+
+- [x] Searchable passive selectors and expanded effect catalog.
+- [x] Existing optional multi-objective mode and base armor formulas retained.
+- [x] Existing armor icons, GitHub link, and personalized README retained.
+- [x] Changelog, README, publishing guide, maintenance guide and release notes updated.
+
+## Before publishing
+
+- [x] Run the Node regression suite (see test-results.txt); live browser checks remain below.
+- [ ] Confirm the dedicated local checkout and correct GitHub remote.
+- [ ] Review the public files before committing; exclude private game data.
+- [ ] Push v0.5.2 to `main` and check the Pages deployment.
+- [ ] Verify live search, advanced optimization (off by default), exact frames and build sharing.
+- [ ] Create the v0.5.2 release and tag after deployment is verified.
+
+## Outstanding project limitations
+
+- [ ] Continue verifying passive stacking, Faith scaling, acquisition and slot groupings.
+- [ ] Resolve remaining missing icons and DLC filtering when possible.
+- [ ] Review permissions for remaining mod-derived material and original descriptions separately; icon use has been confirmed by the project owner.
+- [ ] Decide whether to select a software license for the original calculator code.

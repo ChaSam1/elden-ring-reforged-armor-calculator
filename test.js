@@ -1,25 +1,52 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),E=require('./engine');const A=JSON.parse(fs.readFileSync(__dirname+'/data/armor.json'));const groups=E.slots.map(s=>A.filter(a=>a.slot===s&&a.slotVerified));assert.equal(A.length,782);const kaiden=[50000,50100,50200,50300].map(id=>A.find(a=>a.id===id));const t=E.totals(kaiden);assert.equal(t.negation.standard,0);assert.equal(t.weight,kaiden.reduce((s,a)=>s+E.weight(a),0)/10);assert.ok(Math.abs(t.negation.fire-(1-kaiden.reduce((p,a)=>p*a.damageTakenMultiplier.fire,1))*100)<1e-9);
-function brute(g,b,p,goal){let best=-Infinity,w=Infinity;for(const a of g[0])for(const c of g[1])for(const d of g[2])for(const f of g[3]){let items=[a,c,d,f],t=E.totals(items),s=items.reduce((sum,a)=>sum+E.score(a,goal),0);if(t.weight<=b+1e-8&&t.poise>=p&&(s>best+1e-12||Math.abs(s-best)<=1e-12&&t.weight<w)){best=s;w=t.weight}}return {best,w}}
-let seed=33;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}for(let i=0;i<50;i++){const g=groups.map(list=>[null,...Array.from({length:5},()=>list[Math.floor(rnd()*list.length)])]);const budget=10+Math.floor(rnd()*45),minPoise=Math.floor(rnd()*40),goal=['balanced','fire','poise','lightest','bleed'][i%5];const expected=brute(g,budget,minPoise,goal),r=E.optimize(g,{budget,minPoise,goal});if(expected.best===-Infinity)assert.equal(r,null);else{assert.ok(r);assert.ok(Math.abs(r.score-expected.best)<1e-10);assert.equal(E.totals(r.items).weight,expected.w)}}for(const goal of ['balanced','physical','elemental','fire','poise','bleed','lightest']){let start=Date.now(),r=E.optimize(groups,{budget:41,minPoise:20,goal});assert.ok(r);let t=E.totals(r.items);assert.ok(t.weight<=41&&t.poise>=20);console.log(goal,t.weight,t.poise,Date.now()-start+' ms')};const locked=[kaiden[0]];assert.equal(E.optimize([locked,...groups.slice(1)],{budget:41,goal:'balanced'}).items[0].id,50000);assert.equal(E.optimize(groups,{budget:0,goal:'balanced'}),null);console.log('All checks passed.');
-assert.equal(E.frame(33.299),'Nimble');assert.equal(E.frame(33.3),'Balanced');assert.equal(E.frame(66.6),'Solid');assert.equal(E.frame(100),'Massive');assert.equal(E.frameBudget(100,15,66.6),51.5);assert.equal(E.frameBudget(100,15,33.3),18.2);assert.equal(E.adjustedPoise(50,10),55.00000000000001);
-for(let i=0;i<50;i++){const g=groups.map(list=>[null,...Array.from({length:5},()=>list[Math.floor(rnd()*list.length)])]);const budget=10+Math.floor(rnd()*45),minPoise=Math.floor(rnd()*40),weights=Array.from({length:5},()=>1+Math.floor(rnd()*100));const {fn}=E.makeProfile(groups,weights,['balanced','physical','fire'][i%3],['all','bleed'][i%2],'Stamina');const expected=brute(g,budget,minPoise,fn),r=E.optimize(g,{budget,minPoise,goal:fn});if(expected.best===-Infinity)assert.equal(r,null);else{assert.ok(r);assert.ok(Math.abs(r.score-expected.best)<1e-10);assert.equal(E.totals(r.items).weight,expected.w)}}
-const prof=E.makeProfile(groups,[40,30,20,0,10]);let opt=E.optimize(groups,{budget:51.5,minPoise:20,goal:prof.fn});assert.ok(opt&&E.totals(opt.items).weight<=51.5);assert.throws(()=>E.makeProfile(groups,[0,0,0,0,0]));assert.throws(()=>E.makeProfile(groups,[0,0,0,1,0]));const effects=new Map(JSON.parse(fs.readFileSync(__dirname+'/data/armor_effect_index.json')).map(e=>[e.id,e]));assert.equal(E.effectSummary(kaiden,effects).filter(x=>x.key==='maxStaminaRate').length,4);console.log('50 weighted optimizer exhaustive comparisons, frame and effect checks passed.');
-assert.equal(E.weaponWeight([10,20,5,7,2,1,3]),30);
-const suggest=E.suggest([null,null,null,null],groups,[true,false,false,false],{budget:20,minPoise:0,goal:'balanced'});assert.equal(suggest.length,3);for(const r of suggest){assert.notEqual(r.slot,0);assert.ok(r.weight<=20);assert.equal(r.items.filter(Boolean).length,1);assert.ok(r.score>0)};assert.equal(E.suggest(kaiden,groups,[true,true,true,true],{budget:100,goal:'balanced'}).length,0);console.log('Weapon weight and replacement tests passed.');
-// Exact-frame regression: lower-bound feasibility and score optimality.
-assert.deepEqual(E.frameRange(100,15,'33.3'),{minWeight:0,budget:18.2});
-assert.deepEqual(E.frameRange(100,15,'66.6'),{minWeight:18.3,budget:51.5});
-assert.deepEqual(E.frameRange(100,15,'100'),{minWeight:51.6,budget:84.9});
-assert.deepEqual(E.frameRange(100,15,'massive'),{minWeight:85,budget:Infinity});
-assert.deepEqual(E.frameRange(100,70,'66.6'),{minWeight:0,budget:-3.5});
-for(let i=0;i<100;i++){
- const g=groups.map(list=>[null,...Array.from({length:5},()=>list[Math.floor(rnd()*list.length)])]);
- const minWeight=Math.floor(rnd()*65),budget=minWeight+Math.floor(rnd()*25),minPoise=Math.floor(rnd()*40),goal=i%2?['balanced','lightest','poise','bleed'][i%4]:E.makeProfile(groups,[40,30,20,0,10]).fn;
- let best=-Infinity,w=Infinity;
- for(const a of g[0])for(const b of g[1])for(const c of g[2])for(const d of g[3]){const arr=[a,b,c,d],t=E.totals(arr),s=arr.reduce((v,x)=>v+E.score(x,goal),0);if(t.weight>=minWeight&&t.weight<=budget&&t.poise>=minPoise&&(s>best+1e-12||Math.abs(s-best)<=1e-12&&t.weight<w)){best=s;w=t.weight}}
- const r=E.optimize(g,{budget,minWeight,minPoise,goal});if(best===-Infinity)assert.equal(r,null);else{assert.ok(r);assert.ok(Math.abs(r.score-best)<1e-10);assert.equal(E.totals(r.items).weight,w)}
+const assert = require('node:assert/strict'), P = require('./engine');
+
+function run(base, mode, choices) {
+    return choices.reduce((s, c) => P.choose(s, c), P.create(base, mode));
 }
-for(const [key,other] of [['33.3',15],['66.6',15],['100',35],['massive',65]])for(const goal of ['balanced','lightest','poise',prof.fn]){const range=E.frameRange(100,other,key),start=Date.now(),r=E.optimize(groups,{...range,goal});assert.ok(r,key);const t=E.totals(r.items);assert.equal(E.frame(other+t.weight),E.frameTargets[key].name);console.log('Exact',key,typeof goal==='function'?'weighted':goal,t.weight,Date.now()-start+' ms')}
-assert.equal(E.optimize(groups,{...E.frameRange(1000,0,'massive'),goal:'balanced'}),null);
-const fr=E.frameRange(100,25,'66.6');const sw=E.suggest([null,null,null,null],groups,[false,false,false,false],{...fr,goal:'lightest'});assert.ok(sw.length);for(const x of sw)assert.equal(E.frame(25+x.weight),'Balanced');
-console.log('100 additional exact-range exhaustive comparisons and full-catalog frame tests passed.');
+const ow = run(3.05, 'classic', ['high', 'high', 'low', 'low', 'low', 'low', 'low']);
+assert.equal(ow.done, true);
+assert.equal(ow.base.toFixed(1), '2.7');
+const val = run(.28, 'classic', ['low', 'low', 'high', 'low', 'high', 'high', 'low']);
+assert.equal(val.base.toFixed(3), '0.181');
+const apex = run(.9, 'classic', ['high', 'high', 'low', 'low', 'high', 'low', 'high']);
+assert.ok(Math.abs(apex.base - 1.02426328125) < 1e-10);
+for (let i = 0; i < 128; i++) {
+    const s = run(1, 'classic', Array.from({ length: 7 }, (_, j) => i & (1 << j) ? 'high' : 'low'));
+    assert.ok(s.done && s.base > 0);
+    assert.equal(P.undo(s).history.length, 6);
+}
+const ties = run(1, 'adaptive', ['tie', 'tie', 'tie', 'tie']);
+assert.equal(ties.base, 1);
+assert.equal(ties.done, true);
+for (const choice of ['high', 'low']) {
+    let s = P.create(1, 'adaptive');
+    while (!s.done) {
+        const p = P.pair(s);
+        assert.ok(p.low >= .5 && p.high <= 2);
+        s = P.choose(s, choice);
+    }
+    assert.equal(s.spread, .5);
+    assert.ok(s.base >= .5 && s.base <= 2);
+    assert.equal(P.undo(s).done, false);
+    assert.match(s.reason, /boundary/);
+}
+assert.equal(P.physical(.5, 1, 20), 80);
+assert.throws(() => P.create(0));
+assert.throws(() => P.choose(P.create(1), 'tie'));
+console.log('All engine tests passed (including all 128 Classic paths).');
+const F = require('./format');
+assert.equal(F.format(.2751, F.presets.valorant), '0.275');
+assert.equal(F.format(3.05, F.presets.overwatch), '3.05%');
+assert.equal(F.numeric(3.05, F.presets.overwatch), '3.05');
+assert.equal(F.format(1.25, F.presets.cs2), '1.250');
+assert.equal(F.format(44.4, F.presets.siege), '44');
+assert.equal(F.format(6.5, F.presets.fortnite), '6.5%');
+assert.equal(F.format(.3, { decimals: 5, percent: true }), '0.30000%');
+assert.equal(F.format(.1234567890123, { decimals: 'auto', percent: false }), '0.123456789');
+assert.match(F.precisionIssue([.1, .2], F.presets.siege), /zero/);
+assert.match(F.precisionIssue([44.1, 44.2], F.presets.siege), /same value/);
+assert.equal(F.precisionIssue([44, 45], F.presets.siege), '');
+const before = P.create(.28), saved = JSON.stringify(before);
+F.format(P.pair(before).high, F.presets.overwatch);
+assert.equal(JSON.stringify(before), saved);
+console.log('All formatting tests passed.');

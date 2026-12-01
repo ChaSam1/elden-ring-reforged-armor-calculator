@@ -1,3 +1,14 @@
+# Changelog
+
+## v0.5.2 — Searchable passives and expanded effect coverage
+
+- Search passive dropdowns by effect name, armor name, and common terms such as bleed and regen. Search is available in the main goal, advanced priorities and requirements, custom effect tags, and armory filters.
+- Added 8 numerical passive objectives, bringing the total to 52. Numerical coverage increased from 252 to 290 armor pieces. New rates are derived from the current regulation data; activation and stacking remain experimental.
+- Added 82 description-based effect categories covering 400 armor pieces. These can be used as matching-piece goals, weighted priorities, and requirements without guessing their numerical strength. Together, the two catalogs identify effects for 675 distinct armor records.
+- Display count-only effects in the armor database, piece details, and equipped summary. Percentage thresholds remain unavailable for count-only effects.
+- Advanced optimization remains optional and disabled by default. Exact frame requirements, locks, base armor formulas, and older build codes are preserved.
+- Updated the tutorials, documentation, and catalog regression tests. The passive catalog can be regenerated with `expand_catalog.py` using the private source data described in the update guide.
+
 ## v0.5.1 — Optional advanced optimization
 
 - Add an opt-in multi-objective mode (off by default). The selected normal objective can be combined with up to eight additional independently normalized numerical passive objectives.
@@ -47,7 +58,6 @@
 - Retain the exact frame constraints, icons, build-code schema and base armor calculations from v0.3.2.
 - Do not apply numerical previews to character defense, equip load, poise or unmodeled passive effects.
 
-# Changelog
 
 ## 0.3.2 — Exact equipment-load frames
 

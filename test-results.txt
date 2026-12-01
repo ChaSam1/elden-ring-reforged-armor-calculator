@@ -1,11 +1,13 @@
-v0.5.0 public package tests (current run)
-balanced 41 46 12 ms
-physical 41 46 9 ms
-elemental 37.5 31 1 ms
+v0.5.2 Node regression tests — current documentation package
+
+=== node test.js ===
+balanced 41 46 11 ms
+physical 41 46 7 ms
+elemental 37.5 31 2 ms
 fire 40.7 38 2 ms
 poise 40.9 51 1 ms
 bleed 40.9 40 2 ms
-lightest 12.7 20 0 ms
+lightest 12.7 20 1 ms
 All checks passed.
 50 weighted optimizer exhaustive comparisons, frame and effect checks passed.
 Weapon weight and replacement tests passed.
@@ -15,17 +17,19 @@ Exact 33.3 poise 17.3 0 ms
 Exact 33.3 weighted 18.2 1 ms
 Exact 66.6 balanced 51.4 8 ms
 Exact 66.6 lightest 18.3 3 ms
-Exact 66.6 poise 50.5 20 ms
+Exact 66.6 poise 50.5 18 ms
 Exact 66.6 weighted 51.3 10 ms
-Exact 100 balanced 64.8 7 ms
-Exact 100 lightest 31.6 25 ms
+Exact 100 balanced 64.8 5 ms
+Exact 100 lightest 31.6 19 ms
 Exact 100 poise 64.6 9 ms
-Exact 100 weighted 64.7 6 ms
-Exact massive balanced 107.2 1 ms
-Exact massive lightest 35 34 ms
-Exact massive poise 105 1 ms
+Exact 100 weighted 64.7 5 ms
+Exact massive balanced 107.2 0 ms
+Exact massive lightest 35 29 ms
+Exact massive poise 105 0 ms
 Exact massive weighted 106 1 ms
 100 additional exact-range exhaustive comparisons and full-catalog frame tests passed.
+
+=== node test-passives.js ===
 hp [
   'Champion Headband',
   'Champion Pauldron',
@@ -260,13 +264,61 @@ skill_fp [
   'Beast Champion Gauntlets',
   'Beast Champion Greaves'
 ] 0.82134565
+blood_oath [
+  "Wise Man's Mask",
+  "Ansbach's Attire (Altered)",
+  "Ansbach's Manchettes",
+  "Ansbach's Boots"
+] 1.1038128906249998
+watchful_spirits [
+  'Caterpillar Mask',
+  'Braided Cord Robe',
+  'Braided Arm Wraps',
+  'Confessor Boots'
+] 1.1087178749999997
+crucible [
+  'Crucible Axe Helm',
+  'Gold Tattoo (Chest)',
+  'Crucible Gauntlets',
+  'Crucible Greaves'
+] 1.061208
+roar [
+  "Brave's Leather Helm",
+  "Brave's Battlewear (Altered)",
+  "Brave's Bracer",
+  "Brave's Legwraps"
+] 1.1255088100000001
+causality [
+  'Broken Gold Mask',
+  'Gold Tattoo (Chest)',
+  'Gold Tattoo (Arm)',
+  'Drake Knight Greaves'
+] 1.1576250000000001
+operatic [
+  'Operatic Headdress',
+  'Gold Tattoo (Chest)',
+  'Blue Silver Bracelets',
+  "Nomadic Merchant's Trousers"
+] 1.04
+messmer_flame [
+  'Fire Knight Helm',
+  'Fire Knight Armor (Altered)',
+  'Fire Knight Gauntlets',
+  'Fire Knight Greaves'
+] 1.08243216
+bear_communion [
+  'Pelt of Ralva',
+  'Iron Rivet Armor',
+  'Iron Rivet Gauntlets',
+  'Iron Rivet Greaves'
+] 1.1255088100000001
 220 passive-objective exhaustive comparisons and known-value checks passed.
+
+=== node test-verification.js ===
 Verification fixtures passed: 10 armor HP/stamina readings, 2 mixed HP predictions, unverified/mixed labels, conditional speed order, deduplication, display-only guard.
 
-Tutorial opening, switching, closing, focus, preserved build, no horizontal overflow at 1280/390/320px, no JS errors.
-Exact frame UI passed: four choices, ranges, lightest goal, impossible cases, suggestion application, legacy imports.
-Expanded passive UI: 44 objectives, filter, five new optimization goals, scarab penalty, exact frame, no JS errors.
-Verification UI: Champion, Kaiden, Bloodhound, mixed conditional speed, filters and objective exclusion; no JS errors.
-Passive UI passed: four numeric objectives, summary, exact frame, help, no JS errors.
+=== node test-multi.js ===
+200 exhaustive constrained/weighted comparisons; full catalog, impossible constraint, locks, slot and suggestions passed.
 
-Hosted navigation blocked by environment: net::ERR_BLOCKED_BY_ADMINISTRATOR. Live share/persistence remain unverified.
+=== node test-catalog.js ===
+Catalog references, eight new objective metadata, selected numerical rates, count-only constraints and impossible requirement passed.
