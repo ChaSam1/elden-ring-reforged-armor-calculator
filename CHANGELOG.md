@@ -1,3 +1,11 @@
+## v0.5.1 — Optional advanced optimization
+
+- Add an opt-in multi-objective mode (off by default). The selected normal objective can be combined with up to eight additional independently normalized numerical passive objectives.
+- Add up to eight mandatory passive requirements: beneficial mapped-piece counts, effect-tag counts, or minimum numerical armor-only benefit for independent metrics. Estimated mechanics remain estimates; conditional speed supports counts only.
+- Enforce all requirements across full-set optimization, selected-slot optimization and individual replacement suggestions while preserving exact frames and locks.
+- Persist the new settings in build codes and local storage; older codes load with advanced mode disabled.
+- Preserve the GitHub header icon, armor data, existing game formulas and normal optimization mode. Update tutorials and add constrained search regression tests.
+
 ## v0.5.0 — First public beta
 
 - Retains v0.4.3 gameplay formulas, exact frame constraints, passive mappings and tutorials.
