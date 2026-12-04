@@ -32,6 +32,8 @@ There are also simple and advanced tutorials built into the calculator if you're
 
 Most of the data comes directly from the Reforged game files. Some passive effects and stacking interactions have been tested in-game, while others are still experimental.
 
+Bloodhound Knight and Marionette Soldier action-speed bonuses can be selected separately when optimizing. These use matching-piece counts, while the conditional speed preview accounts for the shared diminishing returns.
+
 Not every passive effect has been fully mapped yet, and some calculations, such as Faith-based poise scaling, still need further testing. I've tried to make it clear within the calculator which values have been verified and which are estimates.
 
 You can still search for and require many effects whose exact values aren't known, including flask recovery, spell costs and individual spell modifiers. For those effects, the calculator counts matching armor pieces rather than guessing a percentage. Missing numerical data doesn't mean an armor piece has no effect. The new Preceptor magic, fire and lightning flat-defense rate is extracted from the regulation but combined stacking and final in-game defense remain experimental; it is not damage negation. Explore returns a representative sampled non-dominated set, not a complete Pareto frontier. Quick is approximate; Precise reports a work limit rather than claiming an unproven result.

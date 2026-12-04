@@ -12,3 +12,5 @@ The current baseline is Reforged 2.3.10.1 and calculator v0.6.4. Do not change d
 For routine website updates that do not change Reforged data, follow [PUBLISH.md](PUBLISH.md) instead of rerunning the game extraction pipeline.
 
 After the existing passive-generation steps, run `python audit_passives.py PATH_TO/reforged_armor_refined.zip` using the private reviewed descriptions and effect rows. The additional audit mappings and expected rates target 2.3.10.1; review all IDs, descriptions, scope and aliases in `app.js` before reuse on another mod version. No private descriptions are exported.
+
+After `audit_passives.py`, run `python expose_conditional_passives.py` in the updated source root. This derives trigger-specific count mappings from reviewed conditional-speed records; review the expected record counts and script rates if the mod changes. Run `python test-conditional-ui.py local.html` alongside the other browser checks.

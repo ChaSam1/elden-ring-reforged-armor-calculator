@@ -1,6 +1,8 @@
 ## v0.6.4 — Armor theorycrafting overhaul
 
-- Expanded passive audit: 22 additional description-based categories, nine new experimental numerical objectives, and additional storm/kick mappings. Total: 315 numerical records, 62 numerical objectives, 104 description-based source categories, and 687 records with at least one identified effect. Preserve unified selectors and legacy aliases.
+- Expose Bloodhound Knight action speed after nearby blood loss and Marionette Soldier action speed after damage as separate searchable matching-piece objectives, requirements and armory filters. Five Bloodhound records (four slots plus altered chest) and three Marionette records (two slots plus alternate helmet). Preserve the shared script-order speed preview; numerical speed optimization remains unsupported. Add trigger-specific search aliases and regression tests.
+
+- Expanded passive audit: 22 additional description-based categories, nine new experimental numerical objectives, and additional storm/kick mappings. Total: 315 numerical records, 62 numerical objectives, 106 matching-piece source categories, and 687 records with at least one identified effect. Preserve unified selectors and legacy aliases.
 
 - Unify reviewed duplicate passive selectors (Messmer flame/Fire Knight damage and Preceptor flat elemental defense). Numerical scoring uses mapped rates; matching-piece scoring uses all identified beneficial pieces without guessing rates. The Messmer effect retains five mapped and ten identified pieces. Reject duplicate positive weights for one passive, migrate legacy count-only IDs, and include mapped/identified counts in comparisons.
 

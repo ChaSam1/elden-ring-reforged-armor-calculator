@@ -16,8 +16,9 @@
 
 ## Before publishing
 
-Original planned public release: December 3, 2026. RC3 incorporates the December 4 passive audit; deploy only the reviewed package.
+Original planned public release: December 3, 2026. RC4 incorporates the December 4 passive audit and conditional speed selector fix; deploy only the reviewed package.
 
+- [x] Bloodhound and Marionette count-objective, requirement, search and preview coverage.
 - [x] Run seven Node regression suites and embedded-browser UI tests, including unified passive selection and the new passive audit (see test-results.txt). HTTP navigation was blocked; hosted checks remain below.
 - [ ] Confirm the dedicated local checkout and correct GitHub remote.
 - [ ] Review the public files before committing; exclude private game data.

@@ -519,6 +519,22 @@
       "label": "Haima Gavel and Cannon explosion radius",
       "pieces": 1,
       "source": "2.3.10.1 item description; presence only"
+    },
+    "bloodhound_speed": {
+      "label": "Bloodhound Knight \u2014 Action speed after nearby blood loss",
+      "pieces": 5,
+      "source": "2.3.10.1 script + resident effect + description; count objective only",
+      "verification": "source",
+      "search": "bloodhound knight bleed bleeding blood loss attack animation action speed",
+      "scope": "Counts armor pieces with this trigger. The script uses a 1.02 individual multiplier before shared diminishing returns; actual activation and other speed buffs affect the result. See the conditional action speed preview for the combined contribution."
+    },
+    "marionette_speed": {
+      "label": "Marionette Soldier \u2014 Action speed after taking damage",
+      "pieces": 3,
+      "source": "2.3.10.1 script + resident effect + description; count objective only",
+      "verification": "source",
+      "search": "marionette soldier avionette damage hit attack animation action speed",
+      "scope": "Counts armor pieces with this trigger. The script uses a 1.08 individual multiplier before shared diminishing returns; actual activation and other speed buffs affect the result. See the conditional action speed preview for the combined contribution."
     }
   },
   "entries": {
@@ -1820,6 +1836,30 @@
     ],
     "5250000": [
       "attribute_strength"
+    ],
+    "790000": [
+      "bloodhound_speed"
+    ],
+    "790100": [
+      "bloodhound_speed"
+    ],
+    "791100": [
+      "bloodhound_speed"
+    ],
+    "790200": [
+      "bloodhound_speed"
+    ],
+    "790300": [
+      "bloodhound_speed"
+    ],
+    "840000": [
+      "marionette_speed"
+    ],
+    "850000": [
+      "marionette_speed"
+    ],
+    "840100": [
+      "marionette_speed"
     ]
   },
   "source": "Reforged 2.3.10.1 extracted English item descriptions; scope only, no numerical claims."
