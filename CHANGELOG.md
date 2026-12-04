@@ -1,3 +1,8 @@
+## v0.6.5 — Armor names in passive selectors
+
+- Prefix numerical and matching-piece passive choices with their associated armor set(s) or individual item(s). Use a set label only for effects identified across multiple slots; shared sources stay in one option with an expanded source list if needed.
+- Apply source labels in primary, weighted and required selectors, armory effect filter and objective/requirement feedback. All passive keys, evaluation methods, scoring and old build codes remain unchanged.
+
 ## v0.6.4 — Armor theorycrafting overhaul
 
 - Expose Bloodhound Knight action speed after nearby blood loss and Marionette Soldier action speed after damage as separate searchable matching-piece objectives, requirements and armory filters. Five Bloodhound records (four slots plus altered chest) and three Marionette records (two slots plus alternate helmet). Preserve the shared script-order speed preview; numerical speed optimization remains unsupported. Add trigger-specific search aliases and regression tests.

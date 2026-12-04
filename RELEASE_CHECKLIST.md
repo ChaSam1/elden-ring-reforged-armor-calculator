@@ -1,4 +1,4 @@
-# v0.6.4 release checklist
+# Release checklist
 
 ## Prepared
 
@@ -22,7 +22,7 @@ Original planned public release: December 3, 2026. RC4 incorporates the December
 - [x] Run seven Node regression suites and embedded-browser UI tests, including unified passive selection and the new passive audit (see test-results.txt). HTTP navigation was blocked; hosted checks remain below.
 - [ ] Confirm the dedicated local checkout and correct GitHub remote.
 - [ ] Review the public files before committing; exclude private game data.
-- [ ] Push v0.6.4 to `main` and check the Pages deployment.
+- [x] v0.6.4 present on `main`.
 - [ ] Verify live search, all three advanced strategies, advanced optimization (off by default), exact frames, theorycrafting worker, cancellation, saved-build library persistence and build sharing.
 - [ ] Create the v0.6.4 release and tag after deployment is verified.
 
@@ -32,3 +32,10 @@ Original planned public release: December 3, 2026. RC4 incorporates the December
 - [ ] Resolve remaining missing icons and DLC filtering when possible.
 - [ ] Review permissions for remaining mod-derived material and original descriptions separately; icon use has been confirmed by the project owner.
 - [ ] Decide whether to select a software license for the original calculator code.
+
+## v0.6.5 source-label update
+
+- [x] All numerical and presence source-label checks, seven Node suites, and four targeted browser suites passed.
+- [ ] Push v0.6.5 to `main`.
+
+- [ ] Verify published site after deployment.

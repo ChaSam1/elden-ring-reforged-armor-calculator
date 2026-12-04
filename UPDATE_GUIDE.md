@@ -1,6 +1,6 @@
 # Maintaining the armor calculator
 
-The current baseline is Reforged 2.3.10.1 and calculator v0.6.4. Do not change displayed version until the new data has been reviewed.
+The current baseline is Reforged 2.3.10.1 and calculator v0.6.5. Do not change displayed version until the new data has been reviewed.
 
 1. Archive the old local source package and obtain the new regulation.bin, English item/menu message archives, player HKS scripts and changelog from your own installed mod. Keep these private. If icons change, extract new DDS files locally using WitchyBND and convert them using the supplied local conversion script.
 2. Compare parameter layouts and special-effect IDs. The previous extractor/refiner targets the observed layout, not arbitrary future versions. Run the local `extract_armor.py regulation.bin output_directory` only if the layout is supported. Use the new English text to match armor IDs, slots, set groupings and tags; regenerate the named/index intermediate JSON from the extracted rows. Review new, removed, conflicting and duplicate entries. `data/refine.py` accepts an index ZIP, raw parameter ZIP, and output ZIP; see its docstring. This naming/index step is currently manual; there is no fully automated patch updater.
@@ -14,3 +14,5 @@ For routine website updates that do not change Reforged data, follow [PUBLISH.md
 After the existing passive-generation steps, run `python audit_passives.py PATH_TO/reforged_armor_refined.zip` using the private reviewed descriptions and effect rows. The additional audit mappings and expected rates target 2.3.10.1; review all IDs, descriptions, scope and aliases in `app.js` before reuse on another mod version. No private descriptions are exported.
 
 After `audit_passives.py`, run `python expose_conditional_passives.py` in the updated source root. This derives trigger-specific count mappings from reviewed conditional-speed records; review the expected record counts and script rates if the mod changes. Run `python test-conditional-ui.py local.html` alongside the other browser checks.
+
+Passive selector source names are generated from item-to-effect mappings and existing set membership (with exact shared-name families as a display-only fallback). Review labels after catalog changes; run `test-source-labels-ui.py` against the rebuilt standalone HTML. Do not change passive keys merely because a source label changes.
