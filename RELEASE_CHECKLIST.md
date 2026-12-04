@@ -1,4 +1,4 @@
-# v0.5.4 release checklist
+# v0.6.4 release checklist
 
 ## Prepared
 
@@ -9,14 +9,21 @@
 - [x] Existing armor icons, GitHub link, and personalized README retained.
 - [x] Changelog, README, publishing guide, maintenance guide and release notes updated.
 
+- [x] Optional theorycrafting workspace, stat/collection constraints, sampled alternatives and trade-off plot.
+- [x] Quick/Precise/Explore worker search, cancellation, named build library and JSON export.
+- [x] Reviewed Preceptor defense mapping and updated data tests.
+- [x] Reviewed and unified 12 overlapping passive categories; tested count coverage, old build imports and duplicate weight prevention.
+
 ## Before publishing
 
-- [x] Run the Node regression suite (see test-results.txt); live browser checks remain below.
+Original planned public release: December 3, 2026. RC3 incorporates the December 4 passive audit; deploy only the reviewed package.
+
+- [x] Run seven Node regression suites and embedded-browser UI tests, including unified passive selection and the new passive audit (see test-results.txt). HTTP navigation was blocked; hosted checks remain below.
 - [ ] Confirm the dedicated local checkout and correct GitHub remote.
 - [ ] Review the public files before committing; exclude private game data.
-- [ ] Push v0.5.4 to `main` and check the Pages deployment.
-- [ ] Verify live search, all three advanced strategies, advanced optimization (off by default), exact frames and build sharing.
-- [ ] Create the v0.5.4 release and tag after deployment is verified.
+- [ ] Push v0.6.4 to `main` and check the Pages deployment.
+- [ ] Verify live search, all three advanced strategies, advanced optimization (off by default), exact frames, theorycrafting worker, cancellation, saved-build library persistence and build sharing.
+- [ ] Create the v0.6.4 release and tag after deployment is verified.
 
 ## Outstanding project limitations
 

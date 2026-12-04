@@ -577,6 +577,86 @@
       "verification": "experimental",
       "stacking": "multiplicative",
       "scope": "Description-linked attack rate; activation and stacking not independently verified."
+    },
+    "elemental_flat_def": {
+      "label": "Magic, fire and lightning flat defense rate",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Extracted Preceptor/Mask of Confidence magic, fire and lightning defense-rate fields (not damage negation; no Holy field decoded). Armor-only estimated product; final defense, activation and stacking unverified."
+    },
+    "unarmed_damage": {
+      "label": "Unarmed attack damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "pot_damage": {
+      "label": "Throwing pot damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "divine_bird_damage": {
+      "label": "Divine Bird Feathers damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "miquella_damage": {
+      "label": "Miquella\u2019s light damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "envoy_damage": {
+      "label": "Envoy Horn skill potency",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "hefty_pot_damage": {
+      "label": "Hefty throwing pot damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "fire_knight_damage": {
+      "label": "Fire Knight skill damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "guard_feint_damage": {
+      "label": "Guard counter and feint damage",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
+    },
+    "physical_flat_def": {
+      "label": "Physical defense (flat defense)",
+      "direction": 1,
+      "objective": true,
+      "verification": "experimental",
+      "stacking": "multiplicative",
+      "scope": "Description-linked regulation rate; armor-only estimated product. Actual activation, stacking and final stat/damage not independently verified."
     }
   },
   "entries": {
@@ -3711,10 +3791,260 @@
         "field": "physics/magic/fire/thunderAttackRate",
         "verification": "experimental"
       }
+    ],
+    "910000": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091000,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "910100": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091010,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "910200": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091020,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "910300": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091030,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "911000": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091100,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "911100": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091110,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "914000": [
+      {
+        "metric": "elemental_flat_def",
+        "rate": 1.1,
+        "id": 6091000,
+        "source": "regulation + description",
+        "field": "magicDiffenceRate/fireDiffenceRate/thunderDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "891000": [
+      {
+        "metric": "unarmed_damage",
+        "rate": 1.1,
+        "id": 6089100,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "1120000": [
+      {
+        "metric": "pot_damage",
+        "rate": 1.06,
+        "id": 6112000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5253000": [
+      {
+        "metric": "divine_bird_damage",
+        "rate": 1.04,
+        "id": 6525300,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5272000": [
+      {
+        "metric": "miquella_damage",
+        "rate": 1.04,
+        "id": 6527200,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "820000": [
+      {
+        "metric": "envoy_damage",
+        "rate": 1.06,
+        "id": 6082000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5320000": [
+      {
+        "metric": "hefty_pot_damage",
+        "rate": 1.06,
+        "id": 6532000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5183000": [
+      {
+        "metric": "fire_knight_damage",
+        "rate": 1.04,
+        "id": 6518300,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "670000": [
+      {
+        "metric": "guard_feint_damage",
+        "rate": 1.025,
+        "id": 6067000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "670100": [
+      {
+        "metric": "guard_feint_damage",
+        "rate": 1.025,
+        "id": 6067000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "670200": [
+      {
+        "metric": "guard_feint_damage",
+        "rate": 1.025,
+        "id": 6067000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "670300": [
+      {
+        "metric": "guard_feint_damage",
+        "rate": 1.025,
+        "id": 6067000,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "140000": [
+      {
+        "metric": "physical_flat_def",
+        "rate": 1.1,
+        "id": 6014000,
+        "source": "regulation + description",
+        "field": "physicsDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "140100": [
+      {
+        "metric": "physical_flat_def",
+        "rate": 1.1,
+        "id": 6014000,
+        "source": "regulation + description",
+        "field": "physicsDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "140200": [
+      {
+        "metric": "physical_flat_def",
+        "rate": 1.1,
+        "id": 6014000,
+        "source": "regulation + description",
+        "field": "physicsDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "140300": [
+      {
+        "metric": "physical_flat_def",
+        "rate": 1.1,
+        "id": 6014000,
+        "source": "regulation + description",
+        "field": "physicsDiffenceRate",
+        "verification": "experimental"
+      }
+    ],
+    "5253300": [
+      {
+        "metric": "kick",
+        "rate": 1.04,
+        "id": 6525330,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5252000": [
+      {
+        "metric": "storm",
+        "rate": 1.04,
+        "id": 6525200,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
+    ],
+    "5290000": [
+      {
+        "metric": "storm",
+        "rate": 1.04,
+        "id": 6525200,
+        "source": "regulation + description",
+        "field": "physicsAttackRate/magicAttackRate/fireAttackRate/thunderAttackRate",
+        "verification": "experimental"
+      }
     ]
   },
   "coverage": {
-    "pieces": 290,
+    "pieces": 315,
     "total": 782,
     "references": 30,
     "counts": {
@@ -3724,7 +4054,7 @@
       "evasion": 5,
       "dragon_communion": 6,
       "aberrant": 6,
-      "storm": 15,
+      "storm": 17,
       "crossbow": 7,
       "mounted_melee": 6,
       "medium_bow": 6,
@@ -3744,7 +4074,7 @@
       "carian": 5,
       "cold": 6,
       "fundamentalist": 4,
-      "kick": 4,
+      "kick": 5,
       "death": 3,
       "critical": 3,
       "mounted_spell": 4,
@@ -3777,9 +4107,19 @@
       "causality": 4,
       "operatic": 1,
       "messmer_flame": 5,
-      "bear_communion": 4
+      "bear_communion": 4,
+      "elemental_flat_def": 7,
+      "unarmed_damage": 1,
+      "pot_damage": 1,
+      "divine_bird_damage": 1,
+      "miquella_damage": 1,
+      "envoy_damage": 1,
+      "hefty_pot_damage": 1,
+      "fire_knight_damage": 1,
+      "guard_feint_damage": 4,
+      "physical_flat_def": 4
     },
-    "objectives": 52
+    "objectives": 62
   },
   "scriptReferences": {
     "6004000": [

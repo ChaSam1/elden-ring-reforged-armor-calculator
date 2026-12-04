@@ -21,12 +21,12 @@ Confirm the root is the calculator directory (not the Windows user directory) an
 git pull --ff-only origin main
 ```
 
-Extract the update into the repository root and review `git status --short`. Run the tests described in [UPDATE_GUIDE.md](UPDATE_GUIDE.md), then stage only the reviewed public files and commit. For v0.5.4:
+Extract the update into the repository root and review `git status --short`. Run the tests described in [UPDATE_GUIDE.md](UPDATE_GUIDE.md), then stage only the reviewed public files and commit. For v0.6.4:
 
 ```bash
 git add .
 git diff --cached --stat
-git commit -m "v0.5.4 - Improve multi-objective optimization"
+git commit -m "v0.6.4 - Armor theorycrafting overhaul"
 git push origin main
 ```
 
@@ -34,8 +34,8 @@ Do not run `git init` again in an existing clone, delete an unrelated lock file,
 
 ## Deployment and releases
 
-GitHub Pages uses Settings → Pages → Deploy from a branch → `main` → `/(root)`. Check the [Actions tab](https://github.com/ChaSam1/elden-ring-reforged-armor-calculator/actions) after pushing. Verify the website displays the correct version and test search, optimization, saving and sharing before tagging a release.
+GitHub Pages uses Settings → Pages → Deploy from a branch → `main` → `/(root)`. Check the [Actions tab](https://github.com/ChaSam1/elden-ring-reforged-armor-calculator/actions) after pushing. Verify the website displays the correct version and test search, optimization, alternative worker search and cancellation, saved library persistence and sharing before tagging a release.
 
-Create a release from `main` on GitHub with the appropriate version tag and the corresponding changelog entry. For v0.5.4, see [RELEASE_NOTES.md](RELEASE_NOTES.md). Keep the beta designation while the calculator's remaining mechanics are being verified.
+Create a release from `main` on GitHub with the appropriate version tag and the corresponding changelog entry. For v0.6.4, see [RELEASE_NOTES.md](RELEASE_NOTES.md). Keep the beta designation while the calculator's remaining mechanics are being verified.
 
 Publish only reviewed public files. Approved icons may be included; raw game archives, private scripts, original descriptions, and private development packages should not be uploaded.

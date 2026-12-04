@@ -1,3 +1,17 @@
+## v0.6.4 — Armor theorycrafting overhaul
+
+- Expanded passive audit: 22 additional description-based categories, nine new experimental numerical objectives, and additional storm/kick mappings. Total: 315 numerical records, 62 numerical objectives, 104 description-based source categories, and 687 records with at least one identified effect. Preserve unified selectors and legacy aliases.
+
+- Unify reviewed duplicate passive selectors (Messmer flame/Fire Knight damage and Preceptor flat elemental defense). Numerical scoring uses mapped rates; matching-piece scoring uses all identified beneficial pieces without guessing rates. The Messmer effect retains five mapped and ten identified pieces. Reject duplicate positive weights for one passive, migrate legacy count-only IDs, and include mapped/identified counts in comparisons.
+
+- Add optional theorycrafting mode with minimum and maximum armor-only negation and resistance constraints, maximum armor weight and base poise, plus existing exact frame and minimum poise requirements.
+- Add owned-only, individual exclusion, set inclusion/exclusion and mapped negative-passive filters. Mark ownership by piece or set; appearance is handled by Reforged transmog rather than a fashion objective.
+- Explore representative weighted trade-offs and remove dominated candidates within the sample (including weight); display individual objective scores and a selectable two-axis plot. Apply alternatives explicitly. Quick uses reduced candidate lists; Precise uses the chosen existing strategy on full candidate lists. All search modes respect constraints and locked slots, with no complete Pareto guarantee.
+- Run the theorycrafting searches in a cancellable Web Worker with progress and a 45-second timeout; normal optimization is unchanged when disabled. Normal Optimize retains single-piece suggestions and respects enabled stat/collection constraints.
+- Add named local build library with duplication, favorites, renaming, side-by-side comparison of up to four builds, collection JSON import/export and individual share links/build codes. Add versioned armor build JSON export as groundwork for the future Build Maker, not a connected integration.
+- Add Preceptor/Mask of Confidence experimental magic/fire/lightning flat-defense rate (+10% extracted per-piece field, not damage negation or Holy defense). Initial numerical coverage was 297 records and 53 objectives. Improve passive evidence display with source IDs, known conditions, and raw duration fields where available; shared-effect stacking and unresolved effects remain uncertain.
+- Retain all base armor formulas, icon assets, previous build-code compatibility and the standard default. Add exhaustive search comparisons and theorycrafting browser tests; live HTTP checks remain pending.
+
 ## v0.5.4 — Balanced multi-objective optimization
 
 - Add three opt-in advanced strategies: balanced objectives, original maximum combined score, and require every positively weighted passive. New advanced builds default to balanced; old enabled build codes retain combined scoring.

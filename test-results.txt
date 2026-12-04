@@ -1,32 +1,33 @@
-=== test.js ===
-balanced 41 46 11 ms
-physical 41 46 8 ms
-elemental 37.5 31 2 ms
-fire 40.7 38 3 ms
+RC3 passive audit — 2026-12-04
+== test.js ==
+balanced 41 46 9 ms
+physical 41 46 7 ms
+elemental 37.5 31 1 ms
+fire 40.7 38 2 ms
 poise 40.9 51 0 ms
-bleed 40.9 40 1 ms
-lightest 12.7 20 1 ms
+bleed 40.9 40 2 ms
+lightest 12.7 20 0 ms
 All checks passed.
 50 weighted optimizer exhaustive comparisons, frame and effect checks passed.
 Weapon weight and replacement tests passed.
-Exact 33.3 balanced 18.2 2 ms
-Exact 33.3 lightest 8.6 0 ms
-Exact 33.3 poise 17.3 1 ms
+Exact 33.3 balanced 18.2 1 ms
+Exact 33.3 lightest 8.6 1 ms
+Exact 33.3 poise 17.3 0 ms
 Exact 33.3 weighted 18.2 1 ms
-Exact 66.6 balanced 51.4 10 ms
-Exact 66.6 lightest 18.3 3 ms
-Exact 66.6 poise 50.5 21 ms
-Exact 66.6 weighted 51.3 10 ms
-Exact 100 balanced 64.8 5 ms
+Exact 66.6 balanced 51.4 9 ms
+Exact 66.6 lightest 18.3 2 ms
+Exact 66.6 poise 50.5 18 ms
+Exact 66.6 weighted 51.3 8 ms
+Exact 100 balanced 64.8 4 ms
 Exact 100 lightest 31.6 19 ms
-Exact 100 poise 64.6 9 ms
+Exact 100 poise 64.6 10 ms
 Exact 100 weighted 64.7 5 ms
-Exact massive balanced 107.2 0 ms
-Exact massive lightest 35 33 ms
+Exact massive balanced 107.2 1 ms
+Exact massive lightest 35 30 ms
 Exact massive poise 105 1 ms
 Exact massive weighted 106 1 ms
 100 additional exact-range exhaustive comparisons and full-catalog frame tests passed.
-=== test-passives.js ===
+== test-passives.js ==
 hp [
   'Champion Headband',
   'Champion Pauldron',
@@ -58,7 +59,12 @@ aberrant [
   "Alberich's Bracers",
   'Warrior Greaves'
 ] 1.061208
-storm [ 'Exile Hood', 'Exile Armor', 'Exile Gauntlets', 'Exile Greaves' ] 1.1038128906249998
+storm [
+  'Divine Beast Helm',
+  'Exile Armor',
+  'Exile Gauntlets',
+  'Exile Greaves'
+] 1.1199662499999996
 crossbow [
   'Page Hood',
   'High Page Clothes (Altered)',
@@ -163,7 +169,12 @@ fundamentalist [
   'Gold Bracelets',
   'Kaiden Trousers'
 ] 1.061208
-kick [ 'Black Hood', 'Leather Armor', 'Leather Gloves', 'Leather Boots' ] 1.1038128906249998
+kick [
+  'Black Hood',
+  'Leather Armor',
+  'Leather Gloves',
+  'Divine Bird Warrior Greaves'
+] 1.1199662499999998
 death [
   "Fia's Hood",
   'Gold Tattoo (Chest)',
@@ -309,22 +320,88 @@ bear_communion [
   'Iron Rivet Gauntlets',
   'Iron Rivet Greaves'
 ] 1.1255088100000001
-220 passive-objective exhaustive comparisons and known-value checks passed.
-=== test-verification.js ===
+elemental_flat_def [
+  'Mask of Confidence',
+  "Preceptor's Long Gown (Altered)",
+  "Preceptor's Gloves",
+  "Preceptor's Trousers"
+] 1.4641000000000006
+unarmed_damage [
+  "Blackguard's Iron Mask",
+  'Gold Tattoo (Chest)',
+  "Brave's Bracer",
+  'Soiled Loincloth'
+] 1.1
+pot_damage [
+  'Jar',
+  'Gold Tattoo (Chest)',
+  'Gold Tattoo (Arm)',
+  'Soiled Loincloth'
+] 1.06
+divine_bird_damage [
+  'Divine Bird Helm',
+  'Gold Tattoo (Chest)',
+  'Gold Tattoo (Arm)',
+  'Fur Leggings'
+] 1.04
+miquella_damage [
+  'Circlet of Light',
+  'Gold Tattoo (Chest)',
+  'Iron Gauntlets',
+  'Silver Grooved Greaves'
+] 1.04
+envoy_damage [
+  'Envoy Crown',
+  'Gold Tattoo (Chest)',
+  'High Priest Gloves',
+  'Fur Leggings'
+] 1.06
+hefty_pot_damage [
+  'Greatjar',
+  'Gold Tattoo (Chest)',
+  'Gold Tattoo (Arm)',
+  'Soiled Loincloth'
+] 1.06
+fire_knight_damage [
+  'Winged Serpent Helm',
+  'Gold Tattoo (Chest)',
+  'Gold Tattoo (Arm)',
+  'Fur Leggings'
+] 1.04
+guard_feint_damage [
+  'Blue Cloth Cowl',
+  'Blue Cloth Vest',
+  'Warrior Gauntlets',
+  'Warrior Greaves'
+] 1.1038128906249998
+physical_flat_def [
+  'Bull-Goat Helm',
+  'Gold Tattoo (Chest)',
+  'Bull-Goat Gauntlets',
+  'Soiled Loincloth'
+] 1.2100000000000002
+265 passive-objective exhaustive comparisons and known-value checks passed.
+== test-verification.js ==
 Verification fixtures passed: 10 armor HP/stamina readings, 2 mixed HP predictions, unverified/mixed labels, conditional speed order, deduplication, display-only guard.
-=== test-multi.js ===
-200 exhaustive constrained/weighted comparisons; full catalog, impossible constraint, locks, slot and suggestions passed.
-=== test-catalog.js ===
+== test-catalog.js ==
 Catalog references, eight new objective metadata, selected numerical rates, count-only constraints and impossible requirement passed.
-=== test-balanced.js ===
+Additional passive audit: count mappings and numerical fixtures passed.
+== test-multi.js ==
+200 exhaustive constrained/weighted comparisons; full catalog, impossible constraint, locks, slot and suggestions passed.
+== test-balanced.js ==
 Screenshot settings: [
   'Messmer Soldier Helm',
   'Bull-Goat Armor',
   'Land of Reeds Gauntlets',
   'Messmer Soldier Greaves'
-] weight 67.8 deflect count 1 heavy bonus 4.039999999999999 objective attainment [ 0.7820490560984416, 0.3333333333333333, 0.6666666666666666 ] 89 ms
+] weight 67.8 deflect count 1 heavy bonus 4.039999999999999 objective attainment [ 0.7820490560984416, 0.3333333333333333, 0.6666666666666666 ] 88 ms
 180 exhaustive balanced comparisons (including feasible bounds, locks, impossible requirements, negative goals); mandatory and suggestion checks passed.
-Direct typing: Land of Reeds, White Reed, full deflect wording, primary/required/weighted/filter controls, feasible build, imported settings, keyboard selection, no-match, and mobile layouts passed (embedded icons omitted).
+== test-theory.js ==
+Full catalog sampled alternatives 7
+40 exhaustive precise search comparisons, sampled dominance, constraints and quick checks passed.
 
-=== Browser balanced UI ===
-Balanced screenshot reproduction, required/combined strategies, performance, passive comparison, persisted strategy and old imports, infeasible unchanged, disabled baseline and mobile widths passed (embedded icons omitted).
+Browser tests (embedded images omitted):
+Unified passive UI: passed; legacy migration, duplicate guard and mobile checks.
+Passive audit UI: passed; new searches, mandatory Prisoner requirement, Winged Serpent filter.
+Direct typing UI: passed; Land of Reeds, weighted, required and filter selectors, keyboard and mobile.
+Hosted HTTP not tested.

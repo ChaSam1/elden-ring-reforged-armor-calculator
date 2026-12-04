@@ -7,7 +7,7 @@ I originally made this calculator for my own theorycrafting. I couldn't find an 
 The idea is to make it easier to experiment with different armor combinations without having to constantly swap equipment around in-game.
 
 **Supported Reforged version:** 2.3.10.1  
-**Calculator version:** v0.5.4 (Beta)
+**Calculator version:** v0.6.4 (Beta)
 
 ## Features
 
@@ -17,12 +17,16 @@ The idea is to make it easier to experiment with different armor combinations wi
 - Set your own optimization priorities.
 - Optionally combine multiple optimization goals or require specific passive effects. For example, maximize damage negation while keeping bonuses to jump attacks or stamina.
 - Choose between balanced objectives, the original combined score, or requiring every weighted passive. See how well each objective was met and compare passive effects between builds.
+- Passives with both numerical and matching-piece data appear once. Choose whether to optimize their mapped numerical strength or the number of identified armor pieces.
 - Click a passive dropdown and type to search by effect, armor name, or common terms. For example, search for Land of Reeds or deflecting to find Guard stability on deflect.
 - Lock individual armor pieces you want to keep in your build.
 - Optimize an entire set, a specific armor slot, or look for individual upgrades.
 - Save, compare, and share builds.
+- Enable the optional theorycrafting workspace for minimum/maximum stat limits, owned-armor and set filters, mapped-penalty exclusions, and alternative builds.
+- Explore sampled efficient trade-offs, or use Quick (approximate) and Precise (single result) background searches with cancellation.
+- Name, duplicate, favorite, compare and export saved builds; export individual build JSON for future Build Maker integration.
 
-There are also simple and advanced tutorials built into the calculator if you're unsure how something works. Advanced multi-objective optimization is off by default.
+There are also simple and advanced tutorials built into the calculator if you're unsure how something works. Advanced multi-objective optimization and theorycrafting mode are off by default.
 
 ## Accuracy and Known Issues
 
@@ -30,7 +34,7 @@ Most of the data comes directly from the Reforged game files. Some passive effec
 
 Not every passive effect has been fully mapped yet, and some calculations, such as Faith-based poise scaling, still need further testing. I've tried to make it clear within the calculator which values have been verified and which are estimates.
 
-You can still search for and require many effects whose exact values aren't known. For those effects, the calculator counts matching armor pieces rather than guessing a percentage. Missing numerical data doesn't mean an armor piece has no effect.
+You can still search for and require many effects whose exact values aren't known, including flask recovery, spell costs and individual spell modifiers. For those effects, the calculator counts matching armor pieces rather than guessing a percentage. Missing numerical data doesn't mean an armor piece has no effect. The new Preceptor magic, fire and lightning flat-defense rate is extracted from the regulation but combined stacking and final in-game defense remain experimental; it is not damage negation. Explore returns a representative sampled non-dominated set, not a complete Pareto frontier. Quick is approximate; Precise reports a work limit rather than claiming an unproven result.
 
 The calculator includes in-game armor icons, although a few are currently missing. Original item descriptions are replaced with effect summaries, and DLC filtering is still limited at the moment.
 
