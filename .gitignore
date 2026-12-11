@@ -1,0 +1,16 @@
+# Local development files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Private game inputs and local exports
+*.bin
+*.dcx
+*.zip
+*.hks
+local.html
+reforged_armor_calculator_*.html
