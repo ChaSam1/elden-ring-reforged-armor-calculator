@@ -336,20 +336,33 @@
         const fn = a => raw.reduce((sum, f, i) => sum + (i === 4 ? -1 : 1) * weights[i] / total * f(a) / factors[i], 0);
         return { fn, weights: weights.map(x => x / total * 100), components: items => raw.map((f, i) => 100 * items.reduce((v, a) => v + f(a), 0) / factors[i]) };
     }
+    // The game uses thirds for the first two frame boundaries.
+    const nimbleLimit = 100 / 3;
+    const balancedLimit = 200 / 3;
     function frame(load) {
-        return load < 33.3 - 1e-9 ? 'Nimble' : load < 66.6 - 1e-9 ? 'Balanced' : load < 100 - 1e-9 ? 'Solid' : 'Massive';
+        return load < nimbleLimit - 1e-9 ? 'Nimble' : load < balancedLimit - 1e-9 ? 'Balanced' : load < 100 - 1e-9 ? 'Solid' : 'Massive';
     }
-    function frameBudget(max, other, upper) {
+    function frameBudget(max, other, upper, inclusive = false) {
         const raw = max * upper / 100 - other;
-        return (Math.ceil(raw * 10 - 1e-8) - 1) / 10;
+        // Armor weights are represented in tenths. Frame upper bounds are
+        // exclusive; a user-defined maximum is inclusive.
+        return inclusive ? Math.floor(raw * 10 + 1e-8) / 10 : (Math.ceil(raw * 10 - 1e-8) - 1) / 10;
     }
-    const frameTargets = { '33.3': { name: 'Nimble', lower: 0, upper: 33.3 }, '66.6': { name: 'Balanced', lower: 33.3, upper: 66.6 }, '100': { name: 'Solid', lower: 66.6, upper: 100 }, massive: { name: 'Massive', lower: 100, upper: Infinity } };
-    function frameRange(max, other, key) {
-        const f = frameTargets[key];
-        if (!f) {
+    // Preserve the old keys so saved builds continue to import correctly.
+    const frameTargets = { '33.3': { name: 'Nimble', lower: 0, upper: nimbleLimit }, '66.6': { name: 'Balanced', lower: nimbleLimit, upper: balancedLimit }, '100': { name: 'Solid', lower: balancedLimit, upper: 100 }, massive: { name: 'Massive', lower: 100, upper: Infinity } };
+    function frameRange(max, other, key, customMin = 0, customMax = 100, totalWeightCap = Infinity) {
+        const custom = key === 'custom';
+        const f = custom ? { name: 'Custom range', lower: customMin, upper: customMax } : frameTargets[key];
+        if (!f || !Number.isFinite(max) || max <= 0 || !Number.isFinite(other) || other < 0 || !Number.isFinite(f.lower) || f.lower < 0 || (custom && (!Number.isFinite(f.upper) || f.upper < f.lower)) || (!custom && Number.isNaN(f.upper)) || totalWeightCap < 0 || Number.isNaN(totalWeightCap)) {
             return { minWeight: NaN, budget: NaN };
         }
-        return { minWeight: Math.max(0, Math.ceil((max * f.lower / 100 - other) * 10 - 1e-8) / 10), budget: Number.isFinite(f.upper) ? frameBudget(max, other, f.upper) : Infinity };
+        const minWeight = Math.max(0, Math.ceil((max * f.lower / 100 - other) * 10 - 1e-8) / 10);
+        let budget = Number.isFinite(f.upper) ? frameBudget(max, other, f.upper, custom) : Infinity;
+        // The optional cap is total equipped weight, including weapons/other gear.
+        if (Number.isFinite(totalWeightCap)) {
+            budget = Math.min(budget, Math.floor((totalWeightCap - other) * 10 + 1e-8) / 10);
+        }
+        return { minWeight, budget };
     }
     function adjustedPoise(base, percent) {
         return base * (1 + percent / 100);

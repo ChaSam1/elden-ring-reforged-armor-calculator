@@ -222,7 +222,7 @@
                 worker = new Worker(workerURL);
             }
             else {
-                worker = new Worker('theory-worker.js?v=1.0');
+                worker = new Worker('theory-worker.js?v=1.0.1');
             }
             T('theoryRun').disabled = true;
             T('theoryCancel').disabled = false;
@@ -333,7 +333,7 @@
         }
         const a = items();
         const t = E.totals(a);
-        downloadJSON({ schema: 'err.armor-build', schemaVersion: 1, modVersion: '2.3.10.1', calculatorVersion: '1.0', equipment: a.map((x, i) => ({ slot: slots[i], id: x?.id ?? null, name: x?.name ?? null })), effectiveMaxLoad: l.max, otherEquipmentWeight: l.other, frame: E.frame((l.other + t.weight) / l.max * 100), targetFrame: l.frame, armorTotals: t, passives: P.summary(a, PD).filter(m => m.pieces), countOnlyEffects: presenceEntries.map(([k, m]) => ({ id: k, label: m.label, pieces: a.reduce((s, x) => s + presenceMatch(x, k), 0) })).filter(m => m.pieces), build: buildData() }, 'reforged-armor-build.json');
+        downloadJSON({ schema: 'err.armor-build', schemaVersion: 1, modVersion: '2.3.10.1', calculatorVersion: '1.0.1', equipment: a.map((x, i) => ({ slot: slots[i], id: x?.id ?? null, name: x?.name ?? null })), effectiveMaxLoad: l.max, otherEquipmentWeight: l.other, frame: E.frame((l.other + t.weight) / l.max * 100), targetFrame: l.frame, armorTotals: t, passives: P.summary(a, PD).filter(m => m.pieces), countOnlyEffects: presenceEntries.map(([k, m]) => ({ id: k, label: m.label, pieces: a.reduce((s, x) => s + presenceMatch(x, k), 0) })).filter(m => m.pieces), build: buildData() }, 'reforged-armor-build.json');
     }
     function guard(fn) {
         try {

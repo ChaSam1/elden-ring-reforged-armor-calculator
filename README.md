@@ -7,12 +7,12 @@ I originally made this calculator for my own theorycrafting. I couldn't find an 
 The idea is to make it easier to experiment with different armor combinations without having to constantly swap equipment around in-game.
 
 **Supported Reforged version:** 2.3.10.1  
-**Calculator version:** v1.0
+**Calculator version:** v1.0.1
 
 ## What it does
 
 - Mix and match armor and compare weight, poise, damage negation, resistances and passives.
-- Find armor for a specific frame, with the option to lock pieces you want to keep.
+- Find armor for a specific frame or custom equip-load percentage range. Optionally cap actual equipped weight (armor plus other gear) and lock pieces you want to keep.
 - Search for passives by effect or armor name. Advanced optimization lets you combine goals or require specific bonuses.
 - Use the optional theorycrafting tools to set stat limits, filter owned armor and explore alternative builds.
 - Save, compare and share builds.

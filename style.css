@@ -1166,3 +1166,11 @@ body:has(dialog[open]) {
         grid-column: 1/-1;
     }
 }
+
+/* Keep the custom percentage controls together and hide them until selected. */
+#customFrameRange {
+    grid-column: 1 / -1;
+}
+#customFrameRange[hidden] {
+    display: none;
+}

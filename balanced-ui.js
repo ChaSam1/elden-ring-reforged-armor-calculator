@@ -54,7 +54,7 @@
                 worker = new Worker(url);
             }
             else {
-                worker = new Worker('theory-worker.js?v=1.0');
+                worker = new Worker('theory-worker.js?v=1.0.1');
             }
         }
         catch (e) {

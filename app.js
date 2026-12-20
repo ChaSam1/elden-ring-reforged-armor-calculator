@@ -498,9 +498,15 @@ function limits() {
     const bonus = faithBonus();
     const adjusted = Number($('minAdjusted').value);
     const frameTarget = $('frameTarget').value;
-    const f = E.frameTargets[frameTarget];
-    const valid = !!f && ['maxLoad', ...($('weaponMode').checked ? weaponIds : ['otherWeight']), 'minPoise', ...($('faithMode').value === 'curve' ? ['faithStat'] : ['faithBonus']), 'minAdjusted'].every(id => $(id).value.trim() !== '' && $(id).validity.valid) && [max, other, minPoise, bonus, adjusted].every(Number.isFinite) && max > 0;
-    return { max, other, frame: f?.name, minPoise: Math.max(minPoise, adjusted / (1 + bonus / 100) - 1e-9), bonus, ...E.frameRange(max, other, frameTarget), valid };
+    const custom = frameTarget === 'custom';
+    const f = custom ? { name: 'Custom range' } : E.frameTargets[frameTarget];
+    const customMin = Number($('customPercentMin').value);
+    const customMax = Number($('customPercentMax').value);
+    const capInput = $('totalWeightCap').value.trim();
+    const totalCap = capInput ? Number(capInput) : Infinity;
+    const required = ['maxLoad', ...($('weaponMode').checked ? weaponIds : ['otherWeight']), 'minPoise', ...($('faithMode').value === 'curve' ? ['faithStat'] : ['faithBonus']), 'minAdjusted', ...(custom ? ['customPercentMin', 'customPercentMax'] : []), ...(capInput ? ['totalWeightCap'] : [])];
+    const valid = !!f && required.every(id => $(id).value.trim() !== '' && $(id).validity.valid) && [max, other, minPoise, bonus, adjusted].every(Number.isFinite) && max > 0 && (!custom || Number.isFinite(customMin) && Number.isFinite(customMax) && customMin <= customMax) && (!capInput || Number.isFinite(totalCap) && totalCap >= 0);
+    return { max, other, frame: f?.name, minPoise: Math.max(minPoise, adjusted / (1 + bonus / 100) - 1e-9), bonus, ...E.frameRange(max, other, frameTarget, customMin, customMax, totalCap), valid };
 }
 function weightStatus(weight, l) {
     return weight < l.minWeight - 1e-8 ? 'Below target' : weight > l.budget + 1e-8 ? 'Above target' : 'Matches target';
@@ -602,7 +608,10 @@ function render() {
     $('poise').textContent = t.poise;
     $('budget').textContent = l.valid ? rangeText(l) : '-';
     const ft = E.frameTargets[$('frameTarget').value];
-    $('frameHelp').textContent = ft ? (Number.isFinite(ft.upper) ? `${ft.lower}% to below ${ft.upper}% · exact frame` : `${ft.lower}% and above · exact frame`) : '';
+    const customRange = $('frameTarget').value === 'custom';
+    $('customFrameRange').hidden = !customRange;
+    const percentText = p => Math.abs(p - 100 / 3) < 1e-8 ? '33.333...' : Math.abs(p - 200 / 3) < 1e-8 ? '66.666...' : String(p);
+    $('frameHelp').textContent = customRange ? 'Use your own minimum and maximum percentage. Both limits are included.' : ft ? (Number.isFinite(ft.upper) ? `${percentText(ft.lower)}% to below ${percentText(ft.upper)}%` : `${percentText(ft.lower)}% and above`) : '';
     $('adjusted').textContent = l.valid ? 'Estimated adjusted poise: ' + fmt(E.adjustedPoise(t.poise, l.bonus), 2) + ($('faithMode').value === 'curve' ? ' (curve estimate)' : ' (manual bonus)') : 'Enter valid poise inputs';
     $('faithBonus').disabled = $('faithMode').value === 'curve';
     $('faithStat').disabled = $('faithMode').value !== 'curve';
@@ -683,7 +692,7 @@ $('reset').onclick = () => {
     $('optstatus').textContent = 'Build reset.';
     render();
 };
-for (const id of ['maxLoad', 'otherWeight', 'minPoise', 'goal', 'goalMethod', 'allowEmpty', 'review', 'evidence', 'frameTarget', 'faithBonus', 'minAdjusted', 'damageFocus', 'resistFocus', 'effectFocus', 'faithMode', 'faithStat', 'optMode', 'optSlot', ...weaponIds, ...priorityNames.map((_, i) => 'priority' + i)]) {
+for (const id of ['maxLoad', 'otherWeight', 'minPoise', 'goal', 'goalMethod', 'allowEmpty', 'review', 'evidence', 'frameTarget', 'customPercentMin', 'customPercentMax', 'totalWeightCap', 'faithBonus', 'minAdjusted', 'damageFocus', 'resistFocus', 'effectFocus', 'faithMode', 'faithStat', 'optMode', 'optSlot', ...weaponIds, ...priorityNames.map((_, i) => 'priority' + i)]) {
     $(id).addEventListener('input', () => {
         $('suggestions').innerHTML = '';
         $('optstatus').textContent = 'Settings changed. Optimize again to update the result.';
@@ -741,7 +750,7 @@ function runOptimization() {
         return;
     }
     if (l.budget < l.minWeight) {
-        $('optstatus').textContent = 'Other equipment alone exceeds the ' + l.frame + ' frame. Reduce other weight or select another frame.';
+        $('optstatus').textContent = 'No build fits these weight limits. Check the selected frame or range, other gear and maximum equipped weight.';
         return;
     }
     const a = items();
@@ -919,7 +928,7 @@ $('equal').onclick = () => {
     [25, 25, 25, 0, 25].forEach((v, i) => $('priority' + i).value = v);
     render();
 };
-const settings = ['iconSex', 'maxLoad', 'otherWeight', 'minPoise', 'frameTarget', 'faithBonus', 'minAdjusted', 'goal', 'goalMethod', 'damageFocus', 'resistFocus', 'effectFocus', 'faithMode', 'faithStat', 'optMode', 'optSlot', ...weaponIds, ...priorityNames.map((_, i) => 'priority' + i)];
+const settings = ['iconSex', 'maxLoad', 'otherWeight', 'minPoise', 'frameTarget', 'customPercentMin', 'customPercentMax', 'totalWeightCap', 'faithBonus', 'minAdjusted', 'goal', 'goalMethod', 'damageFocus', 'resistFocus', 'effectFocus', 'faithMode', 'faithStat', 'optMode', 'optSlot', ...weaponIds, ...priorityNames.map((_, i) => 'priority' + i)];
 const checks = ['allowEmpty', 'review', 'evidence', 'excludePack', 'weaponMode'];
 function buildData() {
     return { v: 1, selected, locked, theory: window.ArmorTheory?.get(), multi: JSON.parse(JSON.stringify(multi)), settings: Object.fromEntries(settings.map(k => [k, $(k).value])), checks: Object.fromEntries(checks.map(k => [k, $(k).checked])) };
@@ -933,9 +942,13 @@ function loadBuild(b) {
     const nextTheory = window.ArmorTheory?.validate(b.theory);
     function apply(x) {
         $('goalMethod').value = 'numeric';
+        // Older build codes have no custom range or absolute cap.
+        $('customPercentMin').value = '0';
+        $('customPercentMax').value = '100';
+        $('totalWeightCap').value = '';
         for (const k of settings) {
             if (typeof x.settings?.[k] === 'string') {
-                $(k).value = k === 'frameTarget' && x.settings[k] === 'custom' ? ({ 'Nimble': '33.3', 'Balanced': '66.6', 'Solid': '100', 'Massive': 'massive' }[E.frame(Number(x.settings.target))]) : k === 'goal' && aliasKey(x.settings[k]) ? 'passive:' + aliasKey(x.settings[k]) : x.settings[k];
+                $(k).value = k === 'goal' && aliasKey(x.settings[k]) ? 'passive:' + aliasKey(x.settings[k]) : x.settings[k];
             }
         }
         if (aliasKey(x.settings?.goal)) {

@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Elden Ring Reforged · Armor Calculator</title>
-        <link rel="stylesheet" href="style.css?v=1.0">
+        <link rel="stylesheet" href="style.css?v=1.0.1">
     </head>
     <body>
 <header>
@@ -16,7 +16,7 @@
                 </div>
             </div>
             <div class="header-actions">
-                <div class="version">v1.0 <span>·</span> Reforged 2.3.10.1</div><a class="repo-link" href="https://github.com/ChaSam1/elden-ring-reforged-armor-calculator" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository (opens in a new tab)" title="Open the source repository on GitHub"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1.27c-6.15 0-11.13 4.98-11.13 11.13 0 4.92 3.19 9.09 7.61 10.56.56.1.76-.24.76-.54 0-.27-.01-.97-.02-1.91-3.1.67-3.75-1.49-3.75-1.49-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.08-1.24-5.08-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.14.89-.25 1.84-.37 2.79-.37s1.9.12 2.79.37c2.12-1.44 3.06-1.14 3.06-1.14.61 1.54.23 2.68.11 2.96.71.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06 0 1.49-.01 2.69-.01 3.06 0 .3.2.65.77.54 4.42-1.47 7.6-5.64 7.6-10.56C23.13 6.25 18.15 1.27 12 1.27Z"/></svg></a>
+                <div class="version">v1.0.1 <span>·</span> Reforged 2.3.10.1</div><a class="repo-link" href="https://github.com/ChaSam1/elden-ring-reforged-armor-calculator" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository (opens in a new tab)" title="Open the source repository on GitHub"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 1.27c-6.15 0-11.13 4.98-11.13 11.13 0 4.92 3.19 9.09 7.61 10.56.56.1.76-.24.76-.54 0-.27-.01-.97-.02-1.91-3.1.67-3.75-1.49-3.75-1.49-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.08-1.24-5.08-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.14.89-.25 1.84-.37 2.79-.37s1.9.12 2.79.37c2.12-1.44 3.06-1.14 3.06-1.14.61 1.54.23 2.68.11 2.96.71.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06 0 1.49-.01 2.69-.01 3.06 0 .3.2.65.77.54 4.42-1.47 7.6-5.64 7.6-10.56C23.13 6.25 18.15 1.27 12 1.27Z"/></svg></a>
             </div>
         </header>
 <main>
@@ -89,10 +89,15 @@
                     <div class="eyebrow">03 / OPTIMIZATION</div>
                     <h3>Optimize your armor</h3>
                     <div class="inputs">
-                        <label>Effective max equip load<input id="maxLoad" type="number" min="0.1" max="10000" step="0.1" value="100"></label>
+                        <label>Effective max equip load (capacity)<input id="maxLoad" type="number" min="0.1" max="10000" step="0.1" value="100"></label>
                         <label>Other equipment weight<input id="otherWeight" type="number" min="0" step="0.1" value="15"></label>
                         <label>Minimum base poise<input id="minPoise" type="number" min="0" step="1" value="0"></label>
-                        <label>Load target<select id="frameTarget" aria-describedby="frameHelp"><option value="33.3">Nimble</option><option value="66.6" selected>Balanced</option><option value="100">Solid</option><option value="massive">Massive</option></select><span class="small" id="frameHelp"></span></label>
+                        <label>Load target<select id="frameTarget" aria-describedby="frameHelp"><option value="33.3">Nimble</option><option value="66.6" selected>Balanced</option><option value="100">Solid</option><option value="massive">Massive</option><option value="custom">Custom percentage range</option></select><span class="small" id="frameHelp"></span></label>
+                        <div id="customFrameRange" class="inputs" hidden>
+                            <label>Minimum equip load (%)<input id="customPercentMin" type="number" min="0" max="1000" step="any" value="0"></label>
+                            <label>Maximum equip load (%)<input id="customPercentMax" type="number" min="0" max="1000" step="any" value="100"></label>
+                        </div>
+                        <label>Maximum equipped weight (optional)<input id="totalWeightCap" type="number" min="0" step="any" placeholder="e.g. 25 or 18.4"><span class="small">Total armor + weapons + other gear, not a percentage. Leave blank for no extra cap.</span></label>
                         <label>Faith model<select id="faithMode"><option value="manual">Manual (user-entered bonus)</option><option value="curve">Extracted curve (estimate)</option></select></label>
                         <label>Faith<input id="faithStat" type="number" min="1" max="99" step="1" value="10"></label>
                         <label>Manual Faith poise bonus (%)<input id="faithBonus" type="number" min="0" max="10" step="0.1" value="0"></label>
@@ -251,7 +256,7 @@
                     <div id="suggestions">
                     </div>
                     <p id="optstatus" role="status" class="status">Ready. Locked pieces will be preserved.</p>
-                    <p class="small">Balanced priorities maximize geometric-mean mitigation (equal weight per selected damage type). Weight is rounded to tenths and poise to whole base units. Every result must match the selected frame exactly. Lower boundaries are inclusive; upper boundaries are exclusive. Massive has no upper limit.</p>
+                    <p class="small">Balanced priorities maximize geometric-mean mitigation (equal weight per selected damage type). Weight is rounded to tenths and poise to whole base units. Frame upper limits are exclusive; custom range limits and the optional absolute weight cap are inclusive.</p>
                 </section>
 <section class="panel compare">
                     <div class="eyebrow">04 / COMPARISON</div>
@@ -360,7 +365,7 @@
                 <ol>
                     <li><strong>Choose armor.</strong> Equip a named set or select individual head, chest, arms and legs. Lock pieces you want to keep.</li>
                     <li><strong>Enter equipment weight.</strong> Effective max load is normally 100; enter your in-game value if modified. Enter other equipment weight, or use the weapon weight panel for the heaviest weapon in each hand plus extra gear.</li>
-                    <li><strong>Choose your exact frame.</strong> Nimble, Balanced, Solid or Massive. The optimizer will not substitute a lighter frame.</li>
+                    <li><strong>Choose a frame or custom range.</strong> Pick Nimble, Balanced, Solid or Massive, or enter a minimum and maximum equip-load percentage to target a narrower weight band.</li>
                     <li><strong>Choose your goal.</strong> Click the passive dropdown and type an effect or armor name. Count-only goals maximize matching pieces, not actual effect strength. When a passive has both numerical and description-based coverage, select its evaluation method separately. Start with balanced negation, maximum poise or a specific passive. Set minimum poise only if needed.</li>
                     <li><strong>Optional advanced goals.</strong> Enable multi-objective optimization to add weighted passives or mandatory requirements. Balanced objectives is the default for new builds; choose Require every selected passive if none may be skipped. Leave it off for normal optimization.</li>
                     <li><strong>Choose a mode and optimize.</strong> Entire set changes unlocked pieces; Selected slot only changes your chosen unlocked slot; Suggest single-piece improvements shows replacements to apply yourself.</li>
@@ -373,7 +378,7 @@
                 <p>Balanced objectives uses weighted logarithmic utility (a 5% floor keeps zero scores finite), rewarding improvements to weaker goals. Each reference maximum is searched under the current exact frame, poise, locks, filters and requirements. Negative score ranges are shifted using the feasible minimum. Maximum combined score preserves the old catalog-normalized sum; Require every selected passive adds a one-piece minimum for positively weighted passives and uses the same sum. No strategy invents values for unmapped effects. Balanced full-set and slot searches run in a worker. At each node batch they pause, preserving the best feasible result and the search state. Continue, accept an unproven result, or cancel without changing armor. A completed search proves optimality for the selected mathematical model, not unverified game mechanics. Performance bars describe the last search and are not literal in-game percentages.</p>
                 <p>How the calculator works and what its results mean.</p>
                 <h3>Equipment and exact load</h3>
-                <p>Total load = (armor weight + other equipment weight) / effective maximum load × 100. Weapon mode counts the maximum weight in each hand plus Extra gear. Enter modified max load manually; Endurance does not increase base 100 load in this version.</p>
+                <p>Total load percentage = (armor weight + other equipment weight) / effective max load × 100. A custom range restricts that percentage, including both ends. Maximum equipped weight instead sets a raw total weight cap, such as 25.0 or 18.4, including weapons and other gear. Both limits can be used at the same time. Weapon mode counts the maximum weapon weight in each hand plus Extra gear.</p>
                 <table>
                     <thead>
                         <tr>
@@ -384,15 +389,15 @@
                     <tbody>
                         <tr>
                             <td>Nimble</td>
-                            <td>0 to below 33.3%</td>
+                            <td>0 to below 33⅓%</td>
                         </tr>
                         <tr>
                             <td>Balanced</td>
-                            <td>33.3 to below 66.6%</td>
+                            <td>33⅓% to below 66⅔%</td>
                         </tr>
                         <tr>
                             <td>Solid</td>
-                            <td>66.6 to below 100%</td>
+                            <td>66⅔% to below 100%</td>
                         </tr>
                         <tr>
                             <td>Massive</td>
@@ -400,7 +405,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <p>Lower limits inclusive; upper limits exclusive. Armor weight is represented in tenths. Exact in-game boundary behavior remains unverified. An impossible target returns no build.</p>
+                <p>Frame lower limits are inclusive, while frame upper limits are exclusive. The first two frame boundaries use exact thirds. A custom percentage range includes both its minimum and maximum. The optional maximum equipped weight is an inclusive cap on armor plus other equipment. Armor weight is represented in tenths.</p>
                 <h3>Defense, resistance and poise</h3>
                 <p>Armor negation = 100 × (1 − product of (1 − piece negation / 100)). Balanced mitigation weights selected damage types equally on a geometric-mean basis. True Damage is excluded. Resistance is the raw armor sum, not the final character total. Base poise uses a provisional extracted conversion. Manual Faith bonus scales base poise; the optional extracted Faith curve is experimental. Minimum adjusted poise is translated into a base-poise constraint. Other gear buffs and general poise diminishing returns are not modeled.</p>
                 <h3>Optimization</h3>
@@ -425,16 +430,16 @@
                 </form>
             </div>
         </dialog>
-        <script src="data.js?v=1.0"></script>
-        <script src="mechanics.js?v=1.0"></script>
-        <script src="engine.js?v=1.0"></script>
-        <script src="passives-data.js?v=1.0"></script>
-        <script src="passives.js?v=1.0"></script>
-        <script src="passive-catalog.js?v=1.0"></script>
-        <script src="search-select.js?v=1.0"></script>
-        <script src="app.js?v=1.0"></script>
-        <script src="help.js?v=1.0"></script>
-        <script src="balanced-ui.js?v=1.0"></script>
-        <script src="theory.js?v=1.0"></script>
+        <script src="data.js?v=1.0.1"></script>
+        <script src="mechanics.js?v=1.0.1"></script>
+        <script src="engine.js?v=1.0.1"></script>
+        <script src="passives-data.js?v=1.0.1"></script>
+        <script src="passives.js?v=1.0.1"></script>
+        <script src="passive-catalog.js?v=1.0.1"></script>
+        <script src="search-select.js?v=1.0.1"></script>
+        <script src="app.js?v=1.0.1"></script>
+        <script src="help.js?v=1.0.1"></script>
+        <script src="balanced-ui.js?v=1.0.1"></script>
+        <script src="theory.js?v=1.0.1"></script>
     </body>
 </html>

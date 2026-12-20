@@ -1,6 +1,6 @@
 /* Hosted worker; offline build embeds the same engine scripts into a Blob. */
 if (typeof ArmorTheoryEngine === 'undefined') {
-    importScripts('engine.js?v=1.0', 'theory-engine.js?v=1.0');
+    importScripts('engine.js?v=1.0.1', 'theory-engine.js?v=1.0.1');
 }
 let job = null;
 function sendState(type, s) {
