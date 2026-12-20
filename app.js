@@ -610,7 +610,7 @@ function render() {
     const ft = E.frameTargets[$('frameTarget').value];
     const customRange = $('frameTarget').value === 'custom';
     $('customFrameRange').hidden = !customRange;
-    const percentText = p => Math.abs(p - 100 / 3) < 1e-8 ? '33.333...' : Math.abs(p - 200 / 3) < 1e-8 ? '66.666...' : String(p);
+    const percentText = p => String(Number(p.toFixed(2)));
     $('frameHelp').textContent = customRange ? 'Use your own minimum and maximum percentage. Both limits are included.' : ft ? (Number.isFinite(ft.upper) ? `${percentText(ft.lower)}% to below ${percentText(ft.upper)}%` : `${percentText(ft.lower)}% and above`) : '';
     $('adjusted').textContent = l.valid ? 'Estimated adjusted poise: ' + fmt(E.adjustedPoise(t.poise, l.bonus), 2) + ($('faithMode').value === 'curve' ? ' (curve estimate)' : ' (manual bonus)') : 'Enter valid poise inputs';
     $('faithBonus').disabled = $('faithMode').value === 'curve';
